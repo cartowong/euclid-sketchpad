@@ -1,24 +1,22 @@
 # euclid-sketchpad-js — Handoff Document
 
-**Date:** 2026-12-02
+**Date:** 2026-12-03
 **Branch:** `feature/euclid-sketchpad-js`
 
 ## Current State
 
-- **Stage:** design agreed, nothing implemented. This folder contains documentation only: `README.md` (the intended user-facing interface), `docs/SPEC.md` (the full design) and this file.
-- **No `package.json`, source, tests, fixtures, CI job or demo page exist yet.**
+- **Stage:** implemented, not yet released. Everything in `docs/SPEC.md` is built; the release step is pending.
+- **Build:** `npm test` (Vitest with happy-dom) and `npm run build` (typecheck, `.d.ts`, `dist/euclid-sketchpad.min.js` as a classic script with global `EuclidSketchpad`, and an ESM build) pass. Runtime dependencies: none.
+- **Source:** `src/` is pure TypeScript where possible. `parse.ts` (validation and defaults), `geometry.ts` (object computation, intersections, label anchors), `clip.ts` (Liang-Barsky, circle arcs, arrowheads, grid spacing), `frame.ts` (auto-fit frame, sizing, pixel mapping), `drag.ts` (drag rules) are DOM-free. `scene.ts` builds the SVG once and updates it in place, `view.ts` owns resize tracking and pointer dragging, `element.ts` defines `<euclid-diagram>` lazily, `index.ts` exports `render()`.
+- **Tests:** unit tests per module plus DOM tests for the SVG, dragging and the element, and `test/parity.test.ts`, which compares every `fixtures/*.json` with its Kotlin-written golden in `fixtures/golden/` within 1e-9. The parity test fails if no fixtures are found.
+- **Demo:** `../docs/euclid-sketchpad-js/index.html` (static and interactive diagram, `demo.json`, and a built copy of the minified file). Refresh the copy with `npm run update-demo`. Linked from the landing page `../docs/index.html`.
+- **CI:** `.github/workflows/js.yml` runs `npm ci`, `npm test`, `npm run build`.
 - **npm:** the name `euclid-sketchpad-js` was unclaimed when checked on 2026-12-02. Nothing is published.
-- **Main project:** no app code was changed for this sub-project.
 
 ## Next Steps
 
-1. Scaffold the project: `package.json`, TypeScript, esbuild, Vitest, MIT `LICENSE`.
-2. Add fixtures: copy `demo.json` from the author's local `custom/diagrams/` (gitignored), and write the small extra fixtures listed in SPEC §11.
-3. Add the Kotlin golden-writing test to the main project (a test-only change) and check in the goldens.
-4. Implement in this order: parse and validate → geometry → frame and sizing → static SVG → interaction → custom element.
-5. Add the JS CI job and the path filters on the existing workflows (`.github/workflows/ci.yml`, `release.yml`).
-6. Build the demo page under the main project's `docs/` and link it from the landing page.
-7. Release 1.0.0: tag `js-v1.0.0`, attach the minified file, `npm publish` by hand, then remove the "design stage" note from `README.md`.
+1. Release 1.0.0 (the version in `package.json` is already 1.0.0): run `npm run update-demo` and commit the refreshed copy, tag `js-v1.0.0`, attach `dist/euclid-sketchpad.min.js` to the GitHub Release, `npm publish` by hand, then remove the "implemented, not yet released" note from `README.md`.
+2. Keyboard dragging (deferred, not designed).
 
 ## Design Notes
 
@@ -35,3 +33,8 @@
 - Labels do not count toward the computed frame, so a label near the edge can be cut off. The workaround is the `bounds` attribute.
 - Label text metrics vary by platform font, as they do in the app.
 - Keyboard dragging is not designed yet.
+- `render()` throws a `DiagramError` on an invalid diagram (the spec defines the inline error message only for the element).
+- An angle whose two arms coincide has a 360 degree sweep; the library draws the full disc, as the app's canvas and PNG export do. The app's SVG export draws only a radius line (a degenerate arc).
+- Changing any attribute on `<euclid-diagram>` re-renders from the saved positions, so dragged points snap back. The spec does not say what should happen.
+- Parsing is lenient in two places: a version such as `"2x"` reads as 2.0, and a non-integer `sign` is accepted and leaves the intersection undefined.
+- Verified in Chrome with a mouse only. Firefox, Safari, touch and pen are untested, and the per-pointer drag tracking is covered only by unit tests.

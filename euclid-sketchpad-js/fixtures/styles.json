@@ -1,0 +1,164 @@
+{
+  "appName": "EuclidSketchpad",
+  "version": "2.5.0",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": 100,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "type": "FreePoint",
+      "x": 40,
+      "y": 80
+    },
+    {
+      "id": 3,
+      "type": "Angle",
+      "parentIds": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Angle",
+      "parentIds": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Segment",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Circle",
+      "parentIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Line",
+      "parentIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 9,
+      "type": "FreePoint",
+      "x": -30,
+      "y": -30
+    },
+    {
+      "id": 10,
+      "type": "Ray",
+      "parentIds": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "type": "FreePoint",
+      "x": -60,
+      "y": 60
+    }
+  ],
+  "metadata": {
+    "0": {
+      "label": "A",
+      "labelVisible": true,
+      "color": "red",
+      "size": "large",
+      "labelOffsetX": -18.0,
+      "labelOffsetY": 20.0
+    },
+    "1": {
+      "label": "hidden label",
+      "labelVisible": false,
+      "color": "green",
+      "size": "small"
+    },
+    "2": {
+      "label": "C",
+      "labelVisible": true,
+      "color": "purple",
+      "inMeasurementTable": true
+    },
+    "3": {
+      "color": "red",
+      "size": "large"
+    },
+    "4": {
+      "visible": false
+    },
+    "5": {
+      "label": "R",
+      "labelVisible": true,
+      "color": "brown"
+    },
+    "6": {
+      "label": "s",
+      "labelVisible": true,
+      "color": "brown",
+      "strokeThickness": "thick",
+      "strokeStyle": "dashed",
+      "labelAnchorT": 0.25
+    },
+    "7": {
+      "label": "c",
+      "labelVisible": true,
+      "color": "purple",
+      "strokeThickness": "thin",
+      "size": "small",
+      "labelAnchorAngle": 0.5
+    },
+    "8": {
+      "visible": false,
+      "color": "green",
+      "strokeStyle": "dashed"
+    },
+    "9": {
+      "isLocked": true,
+      "color": "yellow",
+      "isInput": true
+    },
+    "10": {
+      "label": "r",
+      "labelVisible": true,
+      "strokeThickness": "thick"
+    },
+    "11": {
+      "visible": false
+    }
+  }
+}

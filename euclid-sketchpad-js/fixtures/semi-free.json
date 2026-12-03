@@ -1,0 +1,129 @@
+{
+  "appName": "EuclidSketchpad",
+  "version": "2.5.0",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": -80,
+      "y": -30
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": 90,
+      "y": 40
+    },
+    {
+      "id": 2,
+      "type": "Line",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        2
+      ],
+      "t": 1.5
+    },
+    {
+      "id": 4,
+      "type": "Ray",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 5,
+      "type": "FreePointOnRay",
+      "parentIds": [
+        4
+      ],
+      "t": 2.0
+    },
+    {
+      "id": 6,
+      "type": "FreePointOnRay",
+      "parentIds": [
+        4
+      ],
+      "t": -0.5
+    },
+    {
+      "id": 7,
+      "type": "Segment",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "type": "FreePointOnSegment",
+      "parentIds": [
+        7
+      ],
+      "t": 0.25
+    },
+    {
+      "id": 9,
+      "type": "FreePointOnSegment",
+      "parentIds": [
+        7
+      ],
+      "t": 1.5
+    },
+    {
+      "id": 10,
+      "type": "Circle",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "type": "FreePointOnCircle",
+      "parentIds": [
+        10
+      ],
+      "theta": 1.0
+    },
+    {
+      "id": 12,
+      "type": "FreePointOnCircle",
+      "parentIds": [
+        10
+      ],
+      "theta": -2.5
+    },
+    {
+      "id": 13,
+      "type": "FreePointOnSegment",
+      "parentIds": [
+        7
+      ]
+    },
+    {
+      "id": 14,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        2
+      ]
+    },
+    {
+      "id": 15,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        7
+      ],
+      "t": -0.5
+    }
+  ],
+  "metadata": {}
+}

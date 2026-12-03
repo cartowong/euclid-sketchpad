@@ -2,7 +2,7 @@
 
 Show diagrams made with [Euclid Sketchpad](https://cartowong.github.io/euclid-sketchpad/) on any web page. Load one script, add one tag, and point it at the `.json` file the app saved. Diagrams can be static pictures or interactive: readers drag the free points and the whole construction follows.
 
-> **Status: design stage.** This README describes the agreed interface. The library is not yet implemented or published, so the CDN and npm instructions below do not work yet. See [docs/SPEC.md](docs/SPEC.md) for the full design and [docs/HANDOFF.md](docs/HANDOFF.md) for the current state.
+> **Status: implemented, not yet released or published.** The library works and is tested, but no release exists yet, so the CDN and npm instructions below do not work yet. Try it on the [demo page](https://cartowong.github.io/euclid-sketchpad/euclid-sketchpad-js/index.html). See [docs/SPEC.md](docs/SPEC.md) for the full design and [docs/HANDOFF.md](docs/HANDOFF.md) for the current state.
 
 - No framework and no dependencies: one minified JavaScript file.
 - Works in plain HTML, in Markdown-generated sites, and inside React, Vue or Svelte.

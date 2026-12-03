@@ -1,0 +1,756 @@
+{
+    "appName": "EuclidSketchpad",
+    "version": "2.2.0",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -244.5,
+            "y": -158.0
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -179.5,
+            "y": -32.0
+        },
+        {
+            "id": 2,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "x": -2.5,
+            "y": -158.0
+        },
+        {
+            "id": 4,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                3
+            ]
+        },
+        {
+            "id": 5,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                3
+            ]
+        },
+        {
+            "id": 6,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                3
+            ]
+        },
+        {
+            "id": 8,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 9,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                7,
+                8
+            ],
+            "sign": 1
+        },
+        {
+            "id": 10,
+            "type": "ParallelLine",
+            "parentIds": [
+                1,
+                7
+            ]
+        },
+        {
+            "id": 11,
+            "type": "ParallelLine",
+            "parentIds": [
+                9,
+                6
+            ]
+        },
+        {
+            "id": 12,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                10,
+                11
+            ]
+        },
+        {
+            "id": 13,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                12
+            ]
+        },
+        {
+            "id": 14,
+            "type": "Ray",
+            "parentIds": [
+                3,
+                1
+            ]
+        },
+        {
+            "id": 15,
+            "type": "Ray",
+            "parentIds": [
+                3,
+                0
+            ]
+        },
+        {
+            "id": 16,
+            "type": "Circle",
+            "parentIds": [
+                3,
+                1
+            ]
+        },
+        {
+            "id": 17,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                15,
+                16
+            ],
+            "sign": 1
+        },
+        {
+            "id": 18,
+            "type": "ParallelLine",
+            "parentIds": [
+                1,
+                15
+            ]
+        },
+        {
+            "id": 19,
+            "type": "ParallelLine",
+            "parentIds": [
+                17,
+                14
+            ]
+        },
+        {
+            "id": 20,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                18,
+                19
+            ]
+        },
+        {
+            "id": 21,
+            "type": "Ray",
+            "parentIds": [
+                3,
+                20
+            ]
+        },
+        {
+            "id": 22,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                13,
+                21
+            ]
+        },
+        {
+            "id": 23,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                22,
+                4
+            ]
+        },
+        {
+            "id": 24,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                4,
+                23
+            ]
+        },
+        {
+            "id": 25,
+            "type": "Circle",
+            "parentIds": [
+                22,
+                24
+            ]
+        },
+        {
+            "id": 26,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                2,
+                25
+            ],
+            "sign": -1
+        },
+        {
+            "id": 27,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                5,
+                25
+            ],
+            "sign": -1
+        },
+        {
+            "id": 28,
+            "type": "FreePointOnRay",
+            "parentIds": [
+                4
+            ],
+            "t": 1.4951528384279476
+        },
+        {
+            "id": 29,
+            "type": "Ray",
+            "parentIds": [
+                3,
+                1
+            ]
+        },
+        {
+            "id": 30,
+            "type": "Ray",
+            "parentIds": [
+                3,
+                28
+            ]
+        },
+        {
+            "id": 31,
+            "type": "Circle",
+            "parentIds": [
+                3,
+                1
+            ]
+        },
+        {
+            "id": 32,
+            "type": "LinearCircleIntersection",
+            "parentIds": [
+                30,
+                31
+            ],
+            "sign": 1
+        },
+        {
+            "id": 33,
+            "type": "ParallelLine",
+            "parentIds": [
+                1,
+                30
+            ]
+        },
+        {
+            "id": 34,
+            "type": "ParallelLine",
+            "parentIds": [
+                32,
+                29
+            ]
+        },
+        {
+            "id": 35,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                33,
+                34
+            ]
+        },
+        {
+            "id": 36,
+            "type": "Ray",
+            "parentIds": [
+                3,
+                35
+            ]
+        },
+        {
+            "id": 37,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                13,
+                36
+            ]
+        },
+        {
+            "id": 38,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                37,
+                4
+            ]
+        },
+        {
+            "id": 39,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                4,
+                38
+            ]
+        },
+        {
+            "id": 40,
+            "type": "Circle",
+            "parentIds": [
+                37,
+                39
+            ]
+        },
+        {
+            "id": 41,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                37,
+                2
+            ]
+        },
+        {
+            "id": 42,
+            "type": "LinearLinearIntersection",
+            "parentIds": [
+                2,
+                41
+            ]
+        },
+        {
+            "id": 43,
+            "type": "Angle",
+            "parentIds": [
+                42,
+                0,
+                39
+            ]
+        },
+        {
+            "id": 44,
+            "type": "Region",
+            "pointIds": [
+                42,
+                27,
+                39,
+                42
+            ]
+        },
+        {
+            "id": 45,
+            "type": "Line",
+            "parentIds": [
+                37,
+                42
+            ]
+        },
+        {
+            "id": 46,
+            "type": "Line",
+            "parentIds": [
+                37,
+                39
+            ]
+        },
+        {
+            "id": 47,
+            "type": "Region",
+            "pointIds": [
+                24,
+                27,
+                26,
+                24
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "B",
+            "labelVisible": true,
+            "labelOffsetX": -18.0,
+            "labelOffsetY": -7.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "1": {
+            "label": "A",
+            "labelVisible": true,
+            "labelOffsetX": -17.0,
+            "labelOffsetY": 20.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "2": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "3": {
+            "label": "C",
+            "labelVisible": true,
+            "labelOffsetX": -3.0,
+            "labelOffsetY": -12.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "4": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "5": {
+            "label": "AC",
+            "labelOffsetX": -15.284842707340317,
+            "labelOffsetY": -6.542993326978092,
+            "inMeasurementTable": true,
+            "labelAnchorT": 0.575055608516047,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "6": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "7": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "8": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "9": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "10": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "11": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "12": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "13": {
+            "visible": false,
+            "label": "D",
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "14": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "15": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "16": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "17": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "18": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "19": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "20": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "21": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "22": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "23": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "24": {
+            "label": "P",
+            "labelVisible": true,
+            "labelOffsetX": -3.0,
+            "labelOffsetY": -12.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "25": {
+            "label": "G",
+            "labelAnchorAngle": 0.13230398526992915,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "26": {
+            "label": "R",
+            "labelVisible": true,
+            "labelOffsetX": -21.0,
+            "labelOffsetY": 14.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "27": {
+            "label": "Q",
+            "labelVisible": true,
+            "labelOffsetX": 1.0,
+            "labelOffsetY": -16.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "28": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "29": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "30": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "31": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "32": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "33": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "34": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "35": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "36": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "37": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "38": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "39": {
+            "label": "X",
+            "labelVisible": true,
+            "labelOffsetX": 8.0,
+            "labelOffsetY": -13.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "40": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "41": {
+            "visible": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "42": {
+            "label": "Y",
+            "labelVisible": true,
+            "labelOffsetX": -14.0,
+            "labelOffsetY": 22.0,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "43": {
+            "label": "ABC",
+            "inMeasurementTable": true,
+            "color": "green",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "44": {
+            "label": "XYQ",
+            "inMeasurementTable": true,
+            "color": "yellow",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "45": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "dashed",
+            "strokeThickness": "normal"
+        },
+        "46": {
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "dashed",
+            "strokeThickness": "normal"
+        },
+        "47": {
+            "color": "red",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        }
+    }
+}
