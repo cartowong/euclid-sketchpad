@@ -45,6 +45,9 @@
 - **Export is one walker over three backends.** `ExportRenderer.render()` holds the grid and 5-pass logic (clipping, arrowheads, label baseline shift) once, in top-down output-pixel space, and draws through the internal `ExportCanvas` interface (`gridLine`, `line`, `polygon`, `arrowhead`, `circle`, `dot`, `arc`, `wedge`, `text`, `finish`). Angles are radians, counter-clockwise on screen. `PngExportCanvas`/`SvgExportCanvas` reproduce the pre-refactor output exactly (the SVG goldens are byte-for-byte; some methods like `gridLine`/`dot` exist only because SVG formats those numbers differently). `PdfExportCanvas` uses PDFBox, flips the content stream's y-axis once, flips text back with a text matrix, and embeds a DejaVu Sans subset. `export()` returns a list of warnings (PDF: characters missing from the font, replaced with `?`).
 - **Angle hit-testing uses per-object arc radius.** `HitTester` reads `meta.size` for each angle to compute zoom-aware arc radius, matching the visual arc size set by the renderer.
 
+- **`euclid-sketchpad-js/` is an independent JavaScript sub-project (design stage, docs only).** It will render saved diagram JSON on web pages. It has its own `README.md`, `docs/SPEC.md` and `docs/HANDOFF.md`, its own version and an MIT license, and shares no code or build with the Gradle project. It depends on the diagram file format (`DiagramSerializer`) and reimplements the geometry and export rendering rules, so a change to the format, to `geometry/`, to `StyleSettings` mappings or to `ExportRenderer` drawing rules must be mirrored there. Planned shared data: fixture diagrams plus golden coordinates written by a Kotlin test.
+- **The diagram file stores no viewport.** `SerializedDiagram` declares `viewportPanX`, `viewportPanY` and `viewportZoom`, but `serialize()` never sets them and `deserialize()` never reads them, so they never appear in saved files.
+
 ## Known Issues / Gaps
 
 - None currently.
