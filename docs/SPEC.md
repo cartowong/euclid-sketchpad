@@ -609,16 +609,15 @@ JSON via kotlinx.serialization. Top-level structure:
   "appName": "EuclidSketchpad",
   "version": "1.0.0",
   "objects": [ { "id": 0, "type": "FreePoint", "x": 100.0, "y": 50.0 }, ... ],
-  "metadata": { "0": { "visible": true, "label": "A", ... }, ... },
-  "viewportPanX": 0.0,
-  "viewportPanY": 0.0,
-  "viewportZoom": 1.0
+  "metadata": { "0": { "visible": true, "label": "A", ... }, ... }
 }
 ```
 
+`SerializedDiagram` also declares `viewportPanX`, `viewportPanY` and `viewportZoom` (defaults 0, 0, 1), but the app never writes or reads them, so saved files contain no viewport, canvas size or grid setting. Fields equal to their defaults are omitted from the file.
+
 **SerializedObject fields**: `id`, `type` (string), `parentIds`, `x`, `y`, `t`, `theta`, `sign`, `pointIds`. Only relevant fields are populated per type.
 
-**SerializedMetadata fields**: `visible`, `label`, `labelVisible`, `labelOffsetX` (default 10), `labelOffsetY` (default -10), `inMeasurementTable`, `labelAnchorAngle`, `labelAnchorT`, `isInput`, `isLocked`, `color` (default `"black"`), `size` (default `"medium"`), `strokeStyle` (default `"solid"`), `strokeThickness` (default `"normal"`). Unknown keys are ignored on load.
+**SerializedMetadata fields**: `visible`, `label`, `labelVisible`, `labelOffsetX` (default 10), `labelOffsetY` (default -10), `inMeasurementTable`, `labelAnchorAngle`, `labelAnchorT`, `isInput`, `isLocked`, `color` (default `"green"` for angles, `"yellow"` for regions, `"black"` otherwise), `size` (default `"medium"`), `strokeStyle` (default `"solid"`), `strokeThickness` (default `"normal"`). Unknown keys are ignored on load.
 
 ### 11.2 Diagram Save/Load
 

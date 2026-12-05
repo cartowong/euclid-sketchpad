@@ -135,6 +135,10 @@ The output will be at `build/jpackage/Euclid Sketchpad.app`.
 
 See [CHANGELOG.md](CHANGELOG.md) for the version history.
 
+## Showing diagrams on web pages
+
+[`euclid-sketchpad-js/`](euclid-sketchpad-js/README.md) is a separate JavaScript library for embedding saved diagrams in web pages, as static pictures or with draggable points. It is implemented but not yet released or published, and has a [demo page](https://cartowong.github.io/euclid-sketchpad/euclid-sketchpad-js/index.html). It shares no code with the application and is licensed separately under MIT.
+
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE).

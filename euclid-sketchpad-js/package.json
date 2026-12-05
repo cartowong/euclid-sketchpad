@@ -1,0 +1,39 @@
+{
+  "name": "euclid-sketchpad-js",
+  "version": "1.0.0",
+  "description": "Show Euclid Sketchpad diagrams on web pages as inline SVG, static or with draggable points.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/euclid-sketchpad.js",
+  "module": "./dist/euclid-sketchpad.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/euclid-sketchpad.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cartowong/euclid-sketchpad.git",
+    "directory": "euclid-sketchpad-js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "prepublishOnly": "npm test && npm run build",
+    "update-demo": "npm run build && cp dist/euclid-sketchpad.min.js ../docs/euclid-sketchpad-js/euclid-sketchpad.min.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.25.0",
+    "happy-dom": "^18.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

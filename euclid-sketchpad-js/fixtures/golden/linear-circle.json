@@ -1,0 +1,172 @@
+{
+    "objects": [
+        {
+            "id": 0,
+            "defined": true,
+            "kind": "point",
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "id": 1,
+            "defined": true,
+            "kind": "point",
+            "x": 40.0,
+            "y": 0.0
+        },
+        {
+            "id": 2,
+            "defined": true,
+            "kind": "circle",
+            "cx": 0.0,
+            "cy": 0.0,
+            "r": 40.0
+        },
+        {
+            "id": 3,
+            "defined": true,
+            "kind": "point",
+            "x": -100.0,
+            "y": 10.0
+        },
+        {
+            "id": 4,
+            "defined": true,
+            "kind": "point",
+            "x": 100.0,
+            "y": 10.0
+        },
+        {
+            "id": 5,
+            "defined": true,
+            "kind": "linear",
+            "x1": -100.0,
+            "y1": 10.0,
+            "x2": 100.0,
+            "y2": 10.0
+        },
+        {
+            "id": 6,
+            "defined": true,
+            "kind": "point",
+            "x": 38.72983346207417,
+            "y": 10.0
+        },
+        {
+            "id": 7,
+            "defined": true,
+            "kind": "point",
+            "x": -38.72983346207417,
+            "y": 10.0
+        },
+        {
+            "id": 8,
+            "defined": true,
+            "kind": "point",
+            "x": 0.0,
+            "y": 10.0
+        },
+        {
+            "id": 9,
+            "defined": true,
+            "kind": "linear",
+            "x1": -100.0,
+            "y1": 10.0,
+            "x2": 0.0,
+            "y2": 10.0
+        },
+        {
+            "id": 10,
+            "defined": true,
+            "kind": "point",
+            "x": -38.72983346207417,
+            "y": 10.0
+        },
+        {
+            "id": 11,
+            "defined": true,
+            "kind": "point",
+            "x": -38.72983346207417,
+            "y": 10.0
+        },
+        {
+            "id": 12,
+            "defined": true,
+            "kind": "linear",
+            "x1": 0.0,
+            "y1": 10.0,
+            "x2": 100.0,
+            "y2": 10.0
+        },
+        {
+            "id": 13,
+            "defined": true,
+            "kind": "point",
+            "x": 38.72983346207417,
+            "y": 10.0
+        },
+        {
+            "id": 14,
+            "defined": true,
+            "kind": "point",
+            "x": -100.0,
+            "y": 100.0
+        },
+        {
+            "id": 15,
+            "defined": true,
+            "kind": "point",
+            "x": 100.0,
+            "y": 100.0
+        },
+        {
+            "id": 16,
+            "defined": true,
+            "kind": "linear",
+            "x1": -100.0,
+            "y1": 100.0,
+            "x2": 100.0,
+            "y2": 100.0
+        },
+        {
+            "id": 17,
+            "defined": false,
+            "kind": "point"
+        },
+        {
+            "id": 18,
+            "defined": true,
+            "kind": "point",
+            "x": -100.0,
+            "y": 40.0
+        },
+        {
+            "id": 19,
+            "defined": true,
+            "kind": "point",
+            "x": 100.0,
+            "y": 40.0
+        },
+        {
+            "id": 20,
+            "defined": true,
+            "kind": "linear",
+            "x1": -100.0,
+            "y1": 40.0,
+            "x2": 100.0,
+            "y2": 40.0
+        },
+        {
+            "id": 21,
+            "defined": true,
+            "kind": "point",
+            "x": 0.0,
+            "y": 40.0
+        },
+        {
+            "id": 22,
+            "defined": false,
+            "kind": "point"
+        }
+    ]
+}

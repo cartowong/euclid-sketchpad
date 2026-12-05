@@ -1,0 +1,148 @@
+{
+  "appName": "EuclidSketchpad",
+  "version": "2.5.0",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": 50,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "type": "Circle",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "type": "FreePoint",
+      "x": 60,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "type": "FreePoint",
+      "x": 60,
+      "y": 40
+    },
+    {
+      "id": 5,
+      "type": "Circle",
+      "parentIds": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CircleCircleIntersection",
+      "parentIds": [
+        2,
+        5
+      ],
+      "sign": 1
+    },
+    {
+      "id": 7,
+      "type": "CircleCircleIntersection",
+      "parentIds": [
+        2,
+        5
+      ],
+      "sign": -1
+    },
+    {
+      "id": 8,
+      "type": "FreePoint",
+      "x": 200,
+      "y": 0
+    },
+    {
+      "id": 9,
+      "type": "FreePoint",
+      "x": 200,
+      "y": 10
+    },
+    {
+      "id": 10,
+      "type": "Circle",
+      "parentIds": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "type": "CircleCircleIntersection",
+      "parentIds": [
+        2,
+        10
+      ],
+      "sign": 1
+    },
+    {
+      "id": 12,
+      "type": "Segment",
+      "parentIds": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Midpoint",
+      "parentIds": [
+        7,
+        11
+      ]
+    },
+    {
+      "id": 14,
+      "type": "FreePoint",
+      "x": 100,
+      "y": 0
+    },
+    {
+      "id": 15,
+      "type": "FreePoint",
+      "x": 100,
+      "y": 50
+    },
+    {
+      "id": 16,
+      "type": "Circle",
+      "parentIds": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": 17,
+      "type": "CircleCircleIntersection",
+      "parentIds": [
+        2,
+        16
+      ],
+      "sign": -1
+    }
+  ],
+  "metadata": {
+    "6": {
+      "label": "P",
+      "labelVisible": true
+    },
+    "7": {
+      "label": "Q",
+      "labelVisible": true
+    }
+  }
+}

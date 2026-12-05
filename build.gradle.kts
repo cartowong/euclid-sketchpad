@@ -30,6 +30,8 @@ tasks.test {
     useJUnitPlatform()
     // Same JavaFX rasterizer on every machine (CI runners have no GPU), so PNG goldens match.
     systemProperty("prism.order", "sw")
+    // FixtureGoldenTest reads these, so a fixture or golden change must re-run the tests.
+    inputs.dir("euclid-sketchpad-js/fixtures")
     testLogging {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
