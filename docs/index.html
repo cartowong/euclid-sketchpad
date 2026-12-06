@@ -1,21 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Euclid Sketchpad</title>
-    <meta name="description" content="A desktop application for creating geometric constructions using compass and straightedge.">
-    <link rel="icon" type="image/png" href="images/app-icon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="euclid-sketchpad-js/euclid-sketchpad.min.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euclid Sketchpad</title>
+<meta name="description" content="A desktop application for creating geometric constructions using compass and straightedge.">
+<link rel="icon" type="image/png" href="images/app-icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="euclid-sketchpad-js/euclid-sketchpad.min.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <header class="site-header">
-            <img src="images/app-icon.svg" alt="Euclid Sketchpad icon">
+<header class="nav">
+    <div class="wrap nav-in">
+        <a class="brand" href="index.html"><img src="images/app-icon.svg" alt="" width="30" height="30">Euclid Sketchpad</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="getting-started/index.html">Getting Started</a></li>
+                <li><a href="download/index.html">Download</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="wrap home-head">
+        <div>
             <h1>Euclid Sketchpad</h1>
             <p class="tagline">A desktop application for creating geometric constructions using compass and straightedge.</p>
-        </header>
+        </div>
+        <p class="home-go">
+            <a class="btn solid" href="download/index.html">Download</a>
+            <a class="btn" href="getting-started/index.html">Getting started</a>
+        </p>
     </div>
 
     <figure class="plate">
@@ -43,7 +61,7 @@
                 </li>
             </ul>
 
-            <euclid-diagram id="disk" src="euclid-sketchpad-js/demo.json" interactive bounds="-283,-213,278,238" background="white" alt="A triangle ABC with its incircle, contact triangle PQR, and an excircle; the points A, B and C can be dragged"></euclid-diagram>
+            <euclid-diagram src="euclid-sketchpad-js/demo.json" id="disk" interactive bounds="-283,-213,278,238" background="white" alt="A triangle ABC with its incircle, contact triangle PQR, and an excircle; the points A, B and C can be dragged"></euclid-diagram>
 
             <ul class="key">
                 <li>
@@ -62,53 +80,45 @@
         </div>
         <div class="plate-foot">
             <span>Drawn live from the file the app saved.</span>
-            <button type="button" id="reset">Reset</button>
+            <button type="button" id="reset" data-reset="disk">Reset</button>
         </div>
     </figure>
 
-    <div class="container">
-
-        <div class="download">
-            <a href="https://github.com/cartowong/euclid-sketchpad/releases">Download</a>
-        </div>
-
-        <p class="also-available">Also available: <a href="https://cartowong.github.io/poincare-sketchpad/">Poincare Sketchpad</a> and <a href="https://cartowong.github.io/riemann-sketchpad/">Riemann Sketchpad</a> &mdash; the hyperbolic and elliptic geometry versions.</p>
-
-        <p class="also-available">Showing diagrams on your own web page? Try the <a href="euclid-sketchpad-js/index.html">euclid-sketchpad-js demo</a>.</p>
-
-        <section class="app-shot">
-            <h2>The app</h2>
-            <p>The same construction in Euclid Sketchpad, with its object list and measurements.</p>
-            <img src="images/screenshot.png" alt="Euclid Sketchpad window: object list, the construction, and the measurements table">
-        </section>
-
-        <section class="features">
-            <h2>Features</h2>
-            <ul>
-                <li><strong>Compass-and-straightedge tools</strong> &mdash; construct points, lines, rays, segments, circles, angles, and regions</li>
-                <li><strong>Dynamic geometry</strong> &mdash; drag free points and watch the entire construction update in real time</li>
-                <li><strong>Intersection detection</strong> &mdash; automatic intersection previews between lines and circles</li>
-                <li><strong>Measurements</strong> &mdash; measure segment lengths, angles, circle circumferences, and region areas</li>
-                <li><strong>Custom constructions</strong> &mdash; record a sequence of steps, save it, and reapply it with different inputs</li>
-                <li><strong>Built-in constructions</strong> &mdash; midpoint, parallel line, perpendicular line, and reflection point</li>
-                <li><strong>Export</strong> &mdash; save diagrams as PNG, SVG, or PDF with canvas, custom bounding box, or auto-fit methods</li>
-                <li><strong>Undo/redo</strong> &mdash; full snapshot-based undo history</li>
-            </ul>
-        </section>
-
-        <footer class="site-footer">
-            <nav>
-                <a href="privacy/index.html">Privacy Policy</a>
-                <a href="https://github.com/cartowong/euclid-sketchpad/issues">Support</a>
-                <a href="https://github.com/cartowong/euclid-sketchpad">GitHub</a>
-            </nav>
-            <p>&copy; 2026 Carto Wong</p>
-        </footer>
+    <div class="wrap home-also">
+        <p>Also available: <a href="https://cartowong.github.io/poincare-sketchpad/">Poincare Sketchpad</a> and <a href="https://cartowong.github.io/riemann-sketchpad/">Riemann Sketchpad</a> &mdash; the hyperbolic and elliptic geometry versions.</p>
+        <p>Showing diagrams on your own web page? Try the <a href="euclid-sketchpad-js/index.html">euclid-sketchpad-js demo</a>.</p>
     </div>
-    <script>
-        document.getElementById("reset").addEventListener("click", function () {
-            document.getElementById("disk").reset();
-        });
-    </script>
+
+    <section class="wrap home-sec app-shot">
+        <h2>The app</h2>
+        <p>The same construction in Euclid Sketchpad, with its object list and measurements.</p>
+        <img src="images/screenshot.png" width="1552" height="860" alt="Euclid Sketchpad window: object list, the construction, and the measurements table">
+    </section>
+
+    <section class="wrap home-sec features">
+        <h2>Features</h2>
+        <ul>
+            <li><strong>Compass-and-straightedge tools</strong> construct points, lines, rays, segments, circles, angles, and regions</li>
+            <li><strong>Dynamic geometry</strong> drag free points and watch the entire construction update in real time</li>
+            <li><strong>Intersection detection</strong> automatic intersection previews between lines and circles</li>
+            <li><strong>Measurements</strong> measure segment lengths, angles, circle circumferences, and region areas</li>
+            <li><strong>Custom constructions</strong> record a sequence of steps, save it, and reapply it with different inputs</li>
+            <li><strong>Built-in constructions</strong> midpoint, parallel line, perpendicular line, and reflection point</li>
+            <li><strong>Export</strong> save diagrams as PNG, SVG, or PDF with canvas, custom bounding box, or auto-fit methods</li>
+            <li><strong>Undo/redo</strong> full snapshot-based undo history</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-in">
+        <nav aria-label="Footer">
+            <a href="privacy/index.html">Privacy Policy</a>
+            <a href="support/index.html">Support</a>
+            <a href="https://github.com/cartowong/euclid-sketchpad">GitHub</a>
+        </nav>
+        <p>&copy; 2026 Carto Wong</p>
+    </div>
+</footer>
 </body>
 </html>

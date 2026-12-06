@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting started — Euclid Sketchpad</title>
+<meta name="description" content="Draw an equilateral triangle the way Euclid did, measure it, save it, and turn it into a construction you can reuse.">
+<link rel="icon" type="image/png" href="../images/app-icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../euclid-sketchpad-js/euclid-sketchpad.min.js" defer></script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<header class="nav">
+    <div class="wrap nav-in">
+        <a class="brand" href="../index.html"><img src="../images/app-icon.svg" alt="" width="30" height="30">Euclid Sketchpad</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../getting-started/index.html" aria-current="page">Getting Started</a></li>
+                <li><a href="../download/index.html">Download</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+<div class="gs-open">
+    <div class="wrap gs-intro">
+        <h1>Getting started</h1>
+        <p>In about ten minutes you will draw an equilateral triangle the way Euclid did in the first proposition of the <em>Elements</em>, measure it, save it, and turn it into a construction you can reuse.</p>
+        <p>If you have not installed Euclid Sketchpad yet, <a href="../download/index.html">download it</a> first. Shortcuts on this page are written for macOS; on Windows, use Ctrl in place of ⌘.</p>
+    </div>
+</div>
+
+<section class="gs-window" aria-labelledby="the-window">
+    <div class="wrap">
+        <h2 id="the-window">The window</h2>
+        <figure class="winfig">
+            <img src="../images/getting-started/01-window.png" width="1552" height="864" alt="The Euclid Sketchpad window with a finished triangle on the canvas and all three tables filled in.">
+            <span class="mark" style="left:30%;top:10.3%" aria-hidden="true">1</span>
+            <span class="mark" style="left:66%;top:15%" aria-hidden="true">2</span>
+            <span class="mark" style="left:60%;top:42%" aria-hidden="true">3</span>
+            <span class="mark" style="left:17%;top:72%" aria-hidden="true">4</span>
+            <span class="mark" style="left:82%;top:30%" aria-hidden="true">5</span>
+            <span class="mark" style="left:82%;top:86%" aria-hidden="true">6</span>
+        </figure>
+        <ol class="legend">
+            <li><span><strong>Menu bar</strong> — File, Action, Construction, Style, View, About.</span></li>
+            <li><span><strong>Toolbar</strong> — the nine drawing tools.</span></li>
+            <li><span><strong>Canvas</strong> — where you draw.</span></li>
+            <li><span><strong>Object List</strong> — every object in the diagram, one per row.</span></li>
+            <li><span><strong>Custom Constructions</strong> — constructions you have loaded.</span></li>
+            <li><span><strong>Measurements</strong> — lengths, angles and areas you have asked for.</span></li>
+        </ol>
+        <div class="tools">
+            <p>The tools, from left to right, are <strong>Select</strong>, <strong>Point</strong>, <strong>Segment</strong>, <strong>Ray</strong>, <strong>Line</strong>, <strong>Circle</strong>, <strong>Angle</strong>, <strong>Region</strong> and <strong>Label</strong>. Hover over a button to see its name.</p>
+            <figure><img src="../images/getting-started/02-toolbar.png" width="487" height="50" alt="The toolbar with its nine tool buttons."></figure>
+        </div>
+    </div>
+</section>
+
+<div class="tracks">
+<div class="text">
+
+    <!-- ============ 1 ============ -->
+    <section class="beat has-h2" id="b1" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 3: A and B labelled, segment AB.">
+        <h2>1. Draw an equilateral triangle</h2>
+        <p>Start with a segment.</p>
+        <ol>
+            <li>Click <strong>Point</strong>, then click two places on the canvas, a few centimetres apart.</li>
+            <li>Click <strong>Label</strong>, then click the left point and the right point. They are named A and B.</li>
+            <li>Click <strong>Segment</strong>. Click A, then B.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part small" data-frame="f1" data-order="2" style="--n:2;--share:.44">
+            <div class="media"><img src="../images/getting-started/03-segment.png" width="220" height="88" alt="Points A and B joined by a segment."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Points A and B joined by a segment.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f1" data-order="1" style="--n:2;--share:.56;--ar:2.3">
+            <div class="media"><euclid-diagram src="stage-1-segment.json" id="live1" interactive bounds="-230,-150,230,50" background="white" alt="Points A and B joined by a segment; both points can be dragged."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live1">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p><strong>Ray</strong> and <strong>Line</strong> work the same way as <strong>Segment</strong>: two clicks.</p>
+    </section>
+
+    <section class="beat" id="b2" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 5: both circles drawn. Step 6 adds the crossing.">
+        <p>Now draw two circles, each centered on one end of the segment and passing through the other.</p>
+        <ol start="4">
+            <li>Click <strong>Circle</strong>. Click A (the center), then B (a point on the circle).</li>
+            <li>Click B, then A.</li>
+        </ol>
+        <p>The circles cross at two places. Each crossing is a point you can build on.</p>
+        <ol start="6">
+            <li>Click <strong>Point</strong> and move the pointer to the upper crossing. A gray dot appears when you are close enough. Click it.</li>
+            <li>Click <strong>Label</strong>, then click the new point. It is named C.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f2" data-order="2" style="--n:2;--share:.5">
+            <div class="media"><img src="../images/getting-started/04-intersection.png" width="467" height="338" alt="Two overlapping circles with a gray dot under the pointer at their upper crossing."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Two overlapping circles with a gray dot under the pointer at their upper crossing.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f2" data-order="1" style="--n:2;--share:.5">
+            <div class="media"><euclid-diagram src="stage-2-circles.json" id="live2" interactive bounds="-230,-205,230,105" background="white" alt="Segment AB with two circles, each centered on one end and passing through the other; points A and B can be dragged."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live2">Reset</button></figcaption>
+        </figure>
+        </div>
+    </section>
+
+    <section class="beat" id="b3" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 8: C and sides AC, BC added.">
+        <ol start="8">
+            <li>Click <strong>Segment</strong>. Click A, then C. Click B, then C.</li>
+        </ol>
+        <figure class="part" data-frame="f3" data-order="2" style="--n:2;--share:.5">
+            <div class="media"><img src="../images/getting-started/05-triangle.png" width="445" height="309" alt="Triangle ABC drawn inside two overlapping circles."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Triangle ABC drawn inside two overlapping circles.</span></span></figcaption>
+        </figure>
+        <p>All three sides are radii of equal circles, so the triangle is equilateral. It also stays equilateral:</p>
+        <ol start="9">
+            <li>Click <strong>Select</strong> and drag A or B.</li>
+        </ol>
+        <p>The circles, point C and the triangle follow. C cannot be dragged, because it is defined by the circles. Try it here:</p>
+        <figure class="part live" data-frame="f3" data-order="1" style="--n:2;--share:.5">
+            <div class="media"><euclid-diagram src="stage-3-triangle.json" id="live3" interactive bounds="-230,-205,230,105" background="white" alt="Triangle ABC inside two overlapping circles; points A and B can be dragged."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live3">Reset</button></figcaption>
+        </figure>
+        <div class="tip"><p><strong>Tip — getting around.</strong> Hold Space and drag to move the view. Scroll to zoom. <strong>Action → Undo</strong> (⌘Z) takes back the last step, and Esc cancels a shape you have started.</p></div>
+        <div class="tip"><p><strong>Tip — points that slide.</strong> Click a line or a circle with the <strong>Point</strong> tool to make a point that stays on it and can be dragged along it. The other tools do not attach to lines and circles this way; they snap only to existing points and crossings.</p></div>
+    </section>
+
+    <!-- ============ 2 ============ -->
+    <section class="beat has-h2" id="b4" data-sec="2" data-title="Tidy up" data-cap="State after step 2: circles hidden, still part of the construction.">
+        <h2>2. Tidy up</h2>
+        <p>The circles have done their job. Hide them.</p>
+        <ol>
+            <li>Click <strong>Select</strong>. Click one circle, then hold ⌘ and click the other.</li>
+            <li>Choose <strong>Action → Hide</strong> (⌘I).</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f4" data-order="2" style="--n:2;--share:.5">
+            <div class="media"><img src="../images/getting-started/06-hidden.png" width="306" height="227" alt="Triangle ABC with the circles hidden."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Triangle ABC with the circles hidden.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f4" data-order="1" style="--n:2;--share:.5;--ar:1.818">
+            <div class="media"><euclid-diagram src="stage-3b-hidden.json" id="live3b" interactive bounds="-200,-100,200,120" background="white" alt="Triangle ABC with the circles hidden; points A and B can be dragged, and C still follows."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live3b">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>Hide, do not delete. A hidden object is still part of the construction, so C is still where the circles cross. <strong>Action → Delete</strong> removes an object together with everything built from it: deleting a circle would take C and two sides of the triangle with it.</p>
+    </section>
+
+    <section class="beat" id="b5" data-sec="2" data-title="Tidy up" data-cap="State after step 5: sides red and thick.">
+        <p>Next, make the triangle stand out.</p>
+        <ol start="3">
+            <li>Click one side, then hold ⌘ and click the other two.</li>
+            <li>Right-click the canvas. Choose <strong>Color → Red</strong>.</li>
+            <li>Right-click again. Choose <strong>Stroke Thickness → Thick</strong>.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f5" data-order="2" style="--n:2;--share:.58">
+            <div class="media"><img src="../images/getting-started/07-style-menu.png" width="446" height="390" alt="Three selected sides of the triangle with the right-click menu open on Color."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Three selected sides of the triangle with the right-click menu open on Color.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f5" data-order="1" style="--n:2;--share:.42;--ar:1.818">
+            <div class="media"><euclid-diagram src="stage-4-tidy.json" id="live4" interactive bounds="-200,-100,200,120" background="white" alt="Triangle ABC with red, thick sides; points A and B can be dragged."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live4">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>The right-click menu appears when everything selected is the same kind of object. The <strong>Style</strong> menu offers the same choices.</p>
+        <div class="tip"><p><strong>Tip.</strong> With nothing selected, the <strong>Style</strong> menu sets the style for objects you draw from then on.</p></div>
+    </section>
+
+    <!-- ============ 3 ============ -->
+    <section class="beat has-h2" id="b6" data-sec="3" data-title="The Object List" data-cap="The Object List for the tidied triangle.">
+        <h2>3. The Object List</h2>
+        <p>The table on the left lists every object in the diagram. Each row shows the object's <strong>ID</strong>, its <strong>Type</strong>, the IDs of its <strong>Parents</strong> (the objects it was built from), and its <strong>Label</strong>.</p>
+        <ul>
+            <li>Click a row to select the object on the canvas. Hold ⌘ to select several.</li>
+            <li>Untick <strong>Show</strong> to hide an object.</li>
+            <li>Tick <strong>Show hidden objects</strong> above the table to list hidden objects again. Tick an object's <strong>Show</strong> box to bring it back.</li>
+            <li>Double-click a <strong>Label</strong> cell to rename the object.</li>
+            <li>Click <strong>X</strong> in the <strong>Del</strong> column to delete an object and everything built from it.</li>
+        </ul>
+        <figure class="part" data-frame="f6" data-order="1">
+            <div class="media"><img src="../images/getting-started/08-object-list.png" width="424" height="407" alt="The Object List with &quot;Show hidden objects&quot; ticked; the two circle rows have their Show boxes unticked."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Object List with "Show hidden objects" ticked; the two circle rows have their Show boxes unticked.</span></span></figcaption>
+        </figure>
+    </section>
+
+    <!-- ============ 4 ============ -->
+    <section class="beat has-h2" id="b7" data-sec="4" data-title="Measure" data-cap="State after step 4: region, angle ABC and five measurements.">
+        <h2>4. Measure</h2>
+        <p>First give the triangle an interior and mark one of its angles.</p>
+        <ol>
+            <li>Click <strong>Region</strong>. Click A, B and C, then click A again to close the shape.</li>
+            <li>Click <strong>Angle</strong>. Click A, then B, then C. This marks angle ABC, with B as the vertex.</li>
+        </ol>
+        <p>Now measure.</p>
+        <ol start="3">
+            <li>Click <strong>Select</strong>. Click a side, then hold ⌘ and click the other two sides, the angle mark, and the inside of the triangle.</li>
+            <li>Choose <strong>Action → Measure</strong> (⌘M).</li>
+        </ol>
+        <p>The <strong>Measurements</strong> table on the right shows the length of each side, the angle in degrees, and the area. The three lengths are equal and the angle is 60.0°.</p>
+        <figure class="part" data-frame="f7" data-order="2" style="--n:2;--share:.54">
+            <div class="media"><img src="../images/getting-started/09-measure.png" width="810" height="354" alt="The filled triangle with an angle mark at B, beside the Measurements table showing three equal lengths, 60.0° and an area."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The filled triangle with an angle mark at B, beside the Measurements table showing three equal lengths, 60.0° and an area.</span></span></figcaption>
+        </figure>
+        <ol start="5">
+            <li>Drag A or B. The lengths and the area change as you drag. The angle stays at 60.0°.</li>
+        </ol>
+        <figure class="part live" data-frame="f7" data-order="1" style="--n:2;--share:.46;--ar:1.818">
+            <div class="media"><euclid-diagram src="stage-5-measured.json" id="live5" interactive bounds="-200,-100,200,120" background="white" alt="Triangle ABC filled yellow with a green angle mark at B; points A and B can be dragged."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live5">Reset</button></figcaption>
+        </figure>
+        <p>You can also measure a circle, which gives its circumference.</p>
+        <div class="tip"><p><strong>Tip.</strong> An angle is measured clockwise from the first point you click to the third. If you see 300.0° where you expected 60.0°, click the points in the opposite order.</p></div>
+    </section>
+
+    <!-- ============ 5 ============ -->
+    <section class="beat has-h2" id="b8" data-sec="5" data-title="Save and export" data-cap="The Export window, set as in steps 4 and 5.">
+        <h2>5. Save and export</h2>
+        <ol>
+            <li>Choose <strong>File → Save</strong> (⌘S) and pick a name. The diagram is saved as a <code>.json</code> file.</li>
+            <li>Open it again at any time with <strong>File → Open</strong> (⌘O).</li>
+        </ol>
+        <p>The file stores the construction, labels, styles and measurements. It does not store the zoom or position of the view.</p>
+        <p>To use the diagram in a document or on a web page, export it as a picture.</p>
+        <ol start="3">
+            <li>Choose <strong>File → Export</strong> (⌘E).</li>
+            <li>Under <strong>Method</strong>, choose <strong>Auto-fit</strong>. Under <strong>Format</strong>, choose <strong>PNG</strong>.</li>
+            <li>Click <strong>Export</strong> and pick a name.</li>
+        </ol>
+        <figure class="part" data-frame="f8" data-order="1">
+            <div class="media"><img src="../images/getting-started/10-export.png" width="272" height="423" alt="The Export window with Auto-fit and PNG selected."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Export window with Auto-fit and PNG selected.</span></span></figcaption>
+        </figure>
+        <p><strong>Auto-fit</strong> frames everything visible with a small margin. <strong>Canvas</strong> exports the view exactly as you see it, and <strong>Custom</strong> lets you set the size and position the diagram yourself. Choose <strong>SVG</strong> or <strong>PDF</strong> for a picture that stays sharp at any size.</p>
+    </section>
+
+    <!-- ============ 6 ============ -->
+    <section class="beat has-h2" id="b9" data-sec="6" data-title="Constructions" data-cap="Midpoint, step 3: the orange preview before the second click.">
+        <h2>6. Constructions</h2>
+        <p class="lead-in">A construction is a recipe: you give it a few objects and it builds the rest.</p>
+        <h3>Use a built-in construction</h3>
+        <p>The <strong>Construction</strong> menu has four: <strong>Midpoint</strong>, <strong>Parallel Line</strong>, <strong>Perpendicular Line</strong> and <strong>Reflection Point</strong>.</p>
+        <ol>
+            <li>Choose <strong>Construction → Midpoint</strong>. A hint at the bottom of the canvas asks for the first input.</li>
+            <li>Click A.</li>
+            <li>Move the pointer to B. An orange preview shows the midpoint. Click B.</li>
+        </ol>
+        <figure class="part" data-frame="f9" data-order="1">
+            <div class="media"><img src="../images/getting-started/11-midpoint.png" width="571" height="442" alt="The pointer over B, an orange preview point halfway along AB, and the hint &quot;Input 2: select a Point&quot;."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The pointer over B, an orange preview point halfway along AB, and the hint "Input 2: select a Point".</span></span></figcaption>
+        </figure>
+    </section>
+
+    <section class="beat" id="b10" data-sec="6" data-title="Constructions" data-cap="Recording, part-way through step 4.">
+        <h3>Record your own</h3>
+        <p>You built the triangle by hand. Record those steps once and the app can repeat them from any two points.</p>
+        <ol>
+            <li>Save your diagram, then choose <strong>File → New</strong> (⌘N).</li>
+            <li>Click <strong>Point</strong> and place two points.</li>
+            <li>Choose <strong>Construction → Start Recording</strong> (⌘R). An orange border appears around the canvas. The two points are the inputs of your construction.</li>
+            <li>Build the triangle as before: the segment, the two circles, the point where they cross, and the other two sides.</li>
+            <li>Hide the two circles.</li>
+        </ol>
+        <figure class="part" data-frame="f10" data-order="1">
+            <div class="media"><img src="../images/getting-started/12-recording.png" width="579" height="641" alt="The canvas with an orange border and the banner &quot;Recording Construction&quot;, with the triangle partly built."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The canvas with an orange border and the banner "Recording Construction", with the triangle partly built.</span></span></figcaption>
+        </figure>
+        <ol start="6">
+            <li>Choose <strong>Construction → Save Recording</strong> (⌘⇧S). Name the file <code>equilateralTriangle</code>. The file name becomes the construction's name.</li>
+        </ol>
+        <div class="tip"><p><strong>Tip.</strong> When you start recording, every visible point, line and circle becomes an input. Hide anything that should not be one before you start.</p></div>
+    </section>
+
+    <section class="beat" id="b11" data-sec="6" data-title="Constructions" data-cap="State after step 3: two triangles, the second built by the construction.">
+        <h3>Apply it</h3>
+        <ol>
+            <li>Choose <strong>Construction → Load Construction</strong> (⌘L) and pick <code>equilateralTriangle.json</code>. It appears in the <strong>Custom Constructions</strong> table.</li>
+        </ol>
+        <figure class="part" data-frame="f11" data-order="1" style="--n:3;--share:.27">
+            <div class="media"><img src="../images/getting-started/13-constructions-table.png" width="426" height="114" alt="The Custom Constructions table with one row, equilateralTriangle, taking two points as inputs."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Custom Constructions table with one row, equilateralTriangle, taking two points as inputs.</span></span></figcaption>
+        </figure>
+        <ol start="2">
+            <li>Click <strong>Point</strong> and place two new points.</li>
+            <li>Click <strong>Apply</strong> in the table. Click the first new point, then move to the second. An orange preview shows the triangle. Click.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f11" data-order="2" style="--n:3;--share:.36">
+            <div class="media"><img src="../images/getting-started/14-applied.png" width="407" height="210" alt="Two equilateral triangles on the canvas, the second one built by the construction."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Two equilateral triangles on the canvas, the second one built by the construction.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f11" data-order="3" style="--n:3;--share:.37;--ar:1.677">
+            <div class="media"><euclid-diagram src="stage-6-applied.json" id="live6" interactive bounds="-260,-205,260,105" background="white" alt="Two equilateral triangles, each built on a segment; the four end points of the segments can be dragged."></euclid-diagram></div>
+            <figcaption><span><b>Live</b> Drag any end point.</span><button type="button" class="btn quiet" data-reset="live6">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>The circles you hid while recording stay hidden in the result. Click the two points in the other order and the triangle appears on the other side of the segment.</p>
+        <p>Loaded constructions are not remembered when you quit. Keep them in one folder and load them all at once with <strong>Construction → Load from Folder...</strong> (⌘⇧L).</p>
+    </section>
+
+</div>
+
+<aside class="stage" aria-label="Figure for the step you are reading">
+    <div class="stage-head">
+        <div class="stage-bar">
+            <p class="stage-sec"><b>1</b>&ensp;Draw an equilateral triangle</p>
+            <p class="stage-count">Figure <b class="stage-num">1</b> of 11</p>
+        </div>
+        <nav class="rail" aria-label="Figures">
+            <a href="#b1" aria-label="Figure 1, section 1"></a>
+            <a href="#b2" aria-label="Figure 2, section 1"></a>
+            <a href="#b3" aria-label="Figure 3, section 1"></a>
+            <a href="#b4" class="gap" aria-label="Figure 4, section 2"></a>
+            <a href="#b5" aria-label="Figure 5, section 2"></a>
+            <a href="#b6" class="gap" aria-label="Figure 6, section 3"></a>
+            <a href="#b7" class="gap" aria-label="Figure 7, section 4"></a>
+            <a href="#b8" class="gap" aria-label="Figure 8, section 5"></a>
+            <a href="#b9" class="gap" aria-label="Figure 9, section 6"></a>
+            <a href="#b10" aria-label="Figure 10, section 6"></a>
+            <a href="#b11" aria-label="Figure 11, section 6"></a>
+        </nav>
+        <p class="stage-cap" aria-live="polite"></p>
+    </div>
+    <div class="frames">
+        <div class="frame" id="f1"></div>
+        <div class="frame" id="f2"></div>
+        <div class="frame" id="f3"></div>
+        <div class="frame" id="f4"></div>
+        <div class="frame" id="f5"></div>
+        <div class="frame solo" id="f6"></div>
+        <div class="frame" id="f7"></div>
+        <div class="frame solo" id="f8"></div>
+        <div class="frame solo" id="f9"></div>
+        <div class="frame solo" id="f10"></div>
+        <div class="frame" id="f11"></div>
+    </div>
+</aside>
+</div>
+
+<section class="gs-next" aria-labelledby="where-next">
+    <div class="wrap">
+        <h2 id="where-next">Where next</h2>
+        <ul>
+            <li>Questions or problems: the <a href="../support/index.html">support page</a>.</li>
+            <li>New versions and what changed: <a href="https://github.com/cartowong/euclid-sketchpad/releases">releases</a> and the <a href="https://github.com/cartowong/euclid-sketchpad/blob/main/docs/CHANGELOG.md">changelog</a>.</li>
+            <li>Put your diagrams on a web page, with draggable points: see the <a href="../euclid-sketchpad-js/index.html">euclid-sketchpad-js demo</a>.</li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-in">
+        <nav aria-label="Footer">
+            <a href="../privacy/index.html">Privacy Policy</a>
+            <a href="../support/index.html">Support</a>
+            <a href="https://github.com/cartowong/euclid-sketchpad">GitHub</a>
+        </nav>
+        <p>&copy; 2026 Carto Wong</p>
+    </div>
+</footer>
+</body>
+</html>

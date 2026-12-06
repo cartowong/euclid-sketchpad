@@ -1,6 +1,6 @@
 # Getting Started — content draft
 
-This is the text and asset list for the "Getting Started" page of the product website. It is a draft for the page design session, not the page itself.
+This is the source text and asset list for the "Getting Started" page of the product website. The page itself is `docs/getting-started/index.html`, built from this text on 2026-12-06; when the text changes, change both.
 
 **Status**
 
