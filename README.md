@@ -133,7 +133,7 @@ The output will be at `build/jpackage/Euclid Sketchpad.app`.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the version history.
+See [CHANGELOG.md](docs/CHANGELOG.md) for the version history.
 
 ## Showing diagrams on web pages
 

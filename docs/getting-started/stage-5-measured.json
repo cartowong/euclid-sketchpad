@@ -1,0 +1,129 @@
+{
+    "appName": "EuclidSketchpad",
+    "version": "2.5.0",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -70.0,
+            "y": -50.0
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": 70.0,
+            "y": -50.0
+        },
+        {
+            "id": 2,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 3,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 4,
+            "type": "Circle",
+            "parentIds": [
+                1,
+                0
+            ]
+        },
+        {
+            "id": 5,
+            "type": "CircleCircleIntersection",
+            "parentIds": [
+                3,
+                4
+            ],
+            "sign": -1
+        },
+        {
+            "id": 6,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                5
+            ]
+        },
+        {
+            "id": 7,
+            "type": "Segment",
+            "parentIds": [
+                1,
+                5
+            ]
+        },
+        {
+            "id": 8,
+            "type": "Region",
+            "pointIds": [
+                0,
+                1,
+                5,
+                0
+            ]
+        },
+        {
+            "id": 9,
+            "type": "Angle",
+            "parentIds": [
+                0,
+                1,
+                5
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "A",
+            "labelVisible": true
+        },
+        "1": {
+            "label": "B",
+            "labelVisible": true
+        },
+        "2": {
+            "color": "red",
+            "strokeThickness": "thick",
+            "inMeasurementTable": true
+        },
+        "3": {
+            "visible": false
+        },
+        "4": {
+            "visible": false
+        },
+        "5": {
+            "label": "C",
+            "labelVisible": true,
+            "labelOffsetX": 8.0,
+            "labelOffsetY": 16.0
+        },
+        "6": {
+            "color": "red",
+            "strokeThickness": "thick",
+            "inMeasurementTable": true
+        },
+        "7": {
+            "color": "red",
+            "strokeThickness": "thick",
+            "inMeasurementTable": true
+        },
+        "8": {
+            "inMeasurementTable": true
+        },
+        "9": {
+            "inMeasurementTable": true
+        }
+    }
+}

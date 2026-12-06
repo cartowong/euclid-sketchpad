@@ -1,7 +1,7 @@
 # Euclid Sketchpad — Handoff Document
 
-**Date:** 2026-12-03
-**Branch:** `feature/euclid-sketchpad-js`
+**Date:** 2026-12-06
+**Branch:** `main`
 
 ## Current State
 
@@ -13,6 +13,7 @@
 - **License:** GPL v3.0. Third-party notices for AtlantaFX (MIT), OpenJFX (GPL 2.0 + Classpath Exception), kotlinx.serialization (Apache 2.0), Apache PDFBox and Commons Logging (Apache 2.0), and the DejaVu Sans font (Bitstream Vera license) are bundled in `src/main/resources/THIRD_PARTY_NOTICES` and viewable from the About dialog.
 - **Spec alignment:** All features described in `docs/SPEC.md` are implemented, including PDF export (§12.7). PDF export shipped in v2.5.0.
 - **GitHub Pages:** `docs/` contains a static site (landing page, privacy policy, support page) served from `main` branch via GitHub Pages at `https://cartowong.github.io/euclid-sketchpad/`. Images are copies of app assets to stay within the `/docs` serving root.
+- **Getting Started page (in preparation):** `docs/GETTING_STARTED.md` is the content draft for a tutorial page on the site (not yet designed or built). `docs/getting-started/` holds hand-written stage diagrams and a recorded construction for retaking its screenshots. The 14 screenshots are not captured yet, and the text has not been followed click by click in the running app.
 
 ## Architecture Notes
 

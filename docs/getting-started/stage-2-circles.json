@@ -1,0 +1,55 @@
+{
+    "appName": "EuclidSketchpad",
+    "version": "2.5.0",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -70.0,
+            "y": -50.0
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": 70.0,
+            "y": -50.0
+        },
+        {
+            "id": 2,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 3,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                1
+            ]
+        },
+        {
+            "id": 4,
+            "type": "Circle",
+            "parentIds": [
+                1,
+                0
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "label": "A",
+            "labelVisible": true
+        },
+        "1": {
+            "label": "B",
+            "labelVisible": true
+        },
+        "2": {},
+        "3": {},
+        "4": {}
+    }
+}
