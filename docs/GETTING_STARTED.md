@@ -6,11 +6,11 @@ This is the text and asset list for the "Getting Started" page of the product we
 
 - Text: complete, checked against the source code and against headless renders of the stage diagrams. It has not yet been followed click by click in the running app.
 - Stage diagrams: written to `docs/getting-started/` (see [Stage files](#stage-files)).
-- Screenshots: **not captured yet**. They are captured by hand; see [Capturing the screenshots](#capturing-the-screenshots).
+- Screenshots: all 14 captured on 2026-12-06, in `docs/images/getting-started/`. They are **1× (72 dpi), not Retina**, because they were taken on a non-HiDPI external display; this set was accepted for the first version of the page. `01-window.png` is 1552×864 pixels, so the window was larger than its 1440×720 opening size. The canvas shots are cropped to the diagram rather than the whole canvas. To retake any of them, see [Capturing the screenshots](#capturing-the-screenshots).
 
 **Conventions for the page**
 
-- Screenshots are macOS, 1440×720 window, Retina, no window shadow, grid off, no annotations baked in.
+- Screenshots are macOS, no window shadow, grid off, no annotations baked in. The target is a 1440×720 window on a Retina display; the current set is 1× (see Status), so the page should show each image at its pixel size or smaller, never enlarged.
 - Each `[Screenshot: …]` line marks where an image goes; the text after the file name is its alt text.
 - Tip boxes are marked `> **Tip**`.
 - UI names are bold and spelled exactly as in the app.
@@ -232,7 +232,7 @@ The files were written by hand in the app's format and render correctly through 
 Captured by hand on macOS. Save each file under `docs/images/getting-started/` with the name given.
 
 - Launch the app and leave the window at its opening size (1440×720). Keep the grid off.
-- **Whole window, no shadow:** press ⌘⇧4, then Space, then hold Option and click the window.
+- **Whole window, no shadow:** press ⌘⇧4, then Space, then hold Option and click the window. This does not work for the Export window: macOS captures it together with the main window, so capture it as a part of the window instead.
 - **Part of the window:** press ⌘⇧4 and drag over the area.
 - **A shot with an open menu or a hover:** press ⌘⇧5, choose "Capture Selected Portion", set a 5-second timer under Options, and enable "Show Mouse Pointer" for shots 4 and 11. Set up the menu or hover while the timer runs.
 
@@ -247,7 +247,7 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 | 7 | `07-style-menu.png` | `stage-3b-hidden.json` | Select the three sides, right-click, open **Color** | Canvas with the open menu |
 | 8 | `08-object-list.png` | `stage-4-tidy.json` | Tick **Show hidden objects** | Object List pane |
 | 9 | `09-measure.png` | `stage-5-measured.json` | – | Canvas and the Measurements table together |
-| 10 | `10-export.png` | same | **File → Export**, choose **Auto-fit** and **PNG** | The Export window |
+| 10 | `10-export.png` | same | **File → Export**, choose **Auto-fit** and **PNG** | The Export window (drag over it) |
 | 11 | `11-midpoint.png` | same | **Construction → Midpoint**, click A, hover B | Canvas including the hint line, with pointer |
 | 12 | `12-recording.png` | `recording-start.json` | **Construction → Start Recording**, draw the segment and both circles | Canvas including the orange border and banner |
 | 13 | `13-constructions-table.png` | any | Load `equilateralTriangle.json` | Custom Constructions pane |
@@ -255,7 +255,7 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 
 After shot 12, choose **Construction → Cancel Recording** so nothing is overwritten.
 
-While capturing, check two things the draft could not confirm from the code:
+Two things the draft could not confirm from the code are still open; the capture session did not check them:
 
 - Whether the Backspace key deletes the selection on a Mac laptop, or only Fn+Delete does. The page text avoids naming a key either way.
 - That following sections 1–6 of the page text click by click gives the states in the stage files.
