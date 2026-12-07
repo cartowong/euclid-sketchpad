@@ -91,7 +91,7 @@ The circles have done their job. Hide them.
 
 [Screenshot: `06-hidden.png` — Triangle ABC with the circles hidden.]
 
-Hide, do not delete. A hidden object is still part of the construction, so C is still where the circles cross. **Action → Delete** removes an object together with everything built from it: deleting a circle would take C and two sides of the triangle with it.
+Hide, do not delete. A hidden object is still part of the construction, so C is still where the circles cross. **Action → Delete** (or press Delete) removes an object together with everything built from it: deleting a circle would take C and two sides of the triangle with it.
 
 Next, make the triangle stand out.
 
@@ -255,9 +255,8 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 
 After shot 12, choose **Construction → Cancel Recording** so nothing is overwritten.
 
-Two things the draft could not confirm from the code are still open; the capture session did not check them:
+One thing the draft could not confirm from the code is still open; the capture session did not check it:
 
-- Whether the Backspace key deletes the selection on a Mac laptop, or only Fn+Delete does. The page text avoids naming a key either way.
 - That following sections 1–6 of the page text click by click gives the states in the stage files.
 
 ## Notes for the design session

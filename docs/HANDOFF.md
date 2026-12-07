@@ -9,7 +9,7 @@
 - **Git:** `.claude/` is gitignored.
 - **Runtime:** `./gradlew run` launches the full app.
 - **Headless export:** `./gradlew run --args="--export <diagram.json> [outDir]"` exports 9 files (3 methods × PNG/SVG/PDF) without opening the GUI.
-- **Packaging:** `./gradlew jpackage` produces `build/jpackage/EuclidSketchpad-2.5.0.dmg` (~43 MB). `./gradlew jpackageImage` builds just the `.app` (faster, for testing). Not code-signed.
+- **Packaging:** `./gradlew jpackage` produces `build/jpackage/EuclidSketchpad-2.5.1.dmg` (~43 MB). `./gradlew jpackageImage` builds just the `.app` (faster, for testing). Not code-signed.
 - **License:** GPL v3.0. Third-party notices for AtlantaFX (MIT), OpenJFX (GPL 2.0 + Classpath Exception), kotlinx.serialization (Apache 2.0), Apache PDFBox and Commons Logging (Apache 2.0), and the DejaVu Sans font (Bitstream Vera license) are bundled in `src/main/resources/THIRD_PARTY_NOTICES` and viewable from the About dialog.
 - **Spec alignment:** All features described in `docs/SPEC.md` are implemented, including PDF export (§12.7). PDF export shipped in v2.5.0.
 - **GitHub Pages:** `docs/` contains a static site served from `main` branch via GitHub Pages at `https://cartowong.github.io/euclid-sketchpad/`. Three main pages share one navigation: Home (`docs/index.html`), Getting Started (`docs/getting-started/index.html`) and Download (`docs/download/index.html`). They use `docs/site.css` and `docs/site.js`, with headings in Jost, self-hosted at `docs/fonts/jost-latin.woff2` (the site loads nothing from third parties). The privacy, support and euclid-sketchpad-js demo pages still use the older `docs/style.css` and have no navigation. Images are copies of app assets to stay within the `/docs` serving root.
@@ -49,6 +49,7 @@
 
 - **`euclid-sketchpad-js/` is an independent JavaScript sub-project (implemented, not yet released).** It renders saved diagram JSON on web pages as inline SVG, static or with draggable points. It has its own `README.md`, `docs/SPEC.md` and `docs/HANDOFF.md`, its own version and an MIT license, and shares no code or build with the Gradle project. It depends on the diagram file format (`DiagramSerializer`) and reimplements the geometry and export rendering rules, so a change to the format, to `geometry/`, to `StyleSettings` mappings or to `ExportRenderer` drawing rules must be mirrored there. Shared data: fixture diagrams in `euclid-sketchpad-js/fixtures/` plus golden coordinates written by `FixtureGoldenTest` (Kotlin); the JS parity test compares against them, so run both suites after a geometry change. A built copy of its minified file is committed under `docs/euclid-sketchpad-js/` for the demo page (refresh with `npm run update-demo` in the sub-project).
 - **The diagram file stores no viewport.** `SerializedDiagram` declares `viewportPanX`, `viewportPanY` and `viewportZoom`, but `serialize()` never sets them and `deserialize()` never reads them, so they never appear in saved files.
+- **Backspace deletes through a scene key handler, not an accelerator.** The Delete menu item's accelerator is the Delete key (a menu item holds only one). A `KEY_PRESSED` handler (not a filter) on the scene in `SketchpadApp` fires the same menu item on plain Backspace, skipping it when a `TextInputControl` has focus so text editing keeps the key.
 
 ## Known Issues / Gaps
 

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.5.1] - 2026-12-06
+
+### Added
+
+- Backspace deletes the selected objects, like the Delete key. The key labeled "delete" on Mac keyboards sends Backspace, so it previously did nothing
+- GitHub Pages site: Getting Started tutorial and Download page, with shared navigation across Home, Getting Started and Download
+- GitHub Pages site: the product page diagram is interactive (draggable points), rendered by the new `euclid-sketchpad-js` library (separate sub-project, not yet released)
+
 ## [2.5.0] - 2026-11-26
 
 ### Added
