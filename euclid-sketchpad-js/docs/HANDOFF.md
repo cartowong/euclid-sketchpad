@@ -23,7 +23,7 @@
 - **Why a custom element and not React:** a React component would make every static page load React. A custom element works in plain HTML and inside any framework.
 - **Why reimplement the geometry:** the file stores only free data (point coordinates and parameters) plus parent IDs. Nothing computed is saved.
 - **Why compute a frame:** the file stores no viewport. The format declares viewport fields but the app never writes or reads them.
-- **Version policy differs from the app on purpose.** The app checks only the name and major version. The library also looks at the minor version, to warn when a file is newer than the library understands, and fails on unknown object types or style values rather than drawing a wrong picture.
+- **Version policy.** Like the app, the library checks the app name and the major version, not the minor version. It fails on unknown object types or style values rather than drawing a wrong picture.
 - **Semi-free drag clamping differs from the app on purpose.** The app lets points on lines leave the view because it can pan. The embed cannot, so moves that would leave the frame are ignored.
 - **MIT, not GPL.** The app is GPL v3; the library shares no code with it and is MIT so that sites can embed it freely.
 - **Old sample files:** files saved before the app was renamed carry `"appName": "EuclideanSketchpad"` and are rejected by both the app and the library. The author's local `custom/diagrams/commonSide.json` is one of these and cannot be used as a fixture without re-saving.

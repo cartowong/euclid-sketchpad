@@ -128,18 +128,17 @@ Objects are processed in ascending `id` order. A parent's id is always lower tha
 
 ## 5. Validation
 
-The library carries one constant: the newest format it understands (`2.5` for library 1.0.0).
+The library carries one constant: the major version it reads (`2` for library 1.0.0). Like the app, it does not check the minor version.
 
 | Condition | Result |
 |---|---|
 | `appName` or `version` missing, or `version` not parseable | Error |
 | `appName !== "EuclidSketchpad"` | Error |
 | Major version differs from the supported major | Error |
-| Same major, minor ≤ supported | Render |
-| Same major, minor > supported | Render with a console warning |
+| Same major, any minor | Render |
 | Unknown object `type`, or unknown `color`/`size`/`strokeStyle`/`strokeThickness` value | Error, whatever the version |
 
-The app itself checks only the name and the major version. The app's compatibility contract says changes within a major version are additive only, which is what makes "warn and try" safe.
+The app's compatibility contract says changes within a major version are additive only, which is what makes ignoring the minor version safe.
 
 ## 6. Frame and sizing
 

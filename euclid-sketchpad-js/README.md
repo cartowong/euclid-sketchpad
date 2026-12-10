@@ -126,10 +126,9 @@ The library reads the `appName` and `version` fields that Euclid Sketchpad write
 |---|---|
 | `appName` is not `EuclidSketchpad` | Error. |
 | Different major version (for example a 3.x file with a library built for 2.x) | Error. |
-| Same major version, same or older minor version | Rendered. |
-| Same major version, newer minor version | Rendered, with a console warning. If the file uses an object type or style the library does not know, it is an error: update the library. |
+| Same major version, any minor version | Rendered. If the file uses an object type or style the library does not know, it is an error: update the library. |
 
-Each library release states the newest file format it understands. Version 1.0.0 understands files up to Euclid Sketchpad 2.5.
+Version 1.0.0 reads files saved by Euclid Sketchpad 2.x.
 
 ## What is drawn
 
