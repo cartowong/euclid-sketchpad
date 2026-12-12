@@ -1,7 +1,7 @@
 ---
 name: euclid-sketchpad
-description: Project skills for Euclid Sketchpad. Supports 4 actions — "deploy app" (version release), "export diagram" (headless PNG/SVG/PDF), "merge pr" (merge release PR and push tag), "update screenshot" (copy app screenshot to GitHub Pages). Use when user says "deploy", "release", "cut a release", "export diagram", "merge release", "merge release pr", "update screenshot", or invokes /euclid-sketchpad.
-allowed-tools: Bash(git tag *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr *) Bash(./gradlew *) Bash(ls *) Bash(git checkout *) Bash(git pull *) Bash(git branch *) Bash(git diff *) Bash(git log *) Bash(git status *) Bash(cp *)
+description: Project skills for Euclid Sketchpad. Supports 4 actions — "deploy app" (version release: from a branch, opens the PR, merges it once CI passes and pushes the tag), "export diagram" (headless PNG/SVG/PDF), "merge pr" (merge release PR and push tag), "update screenshot" (copy app screenshot to GitHub Pages). Use when user says "deploy", "release", "cut a release", "export diagram", "merge release", "merge release pr", "update screenshot", or invokes /euclid-sketchpad.
+allowed-tools: Bash(git tag *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr *) Bash(gh run *) Bash(./gradlew *) Bash(ls *) Bash(git checkout *) Bash(git pull *) Bash(git branch *) Bash(git diff *) Bash(git log *) Bash(git status *) Bash(cp *)
 ---
 
 # Euclid Sketchpad
@@ -47,7 +47,7 @@ Requires a **version number** (e.g. `1.0.1`, `1.1.0`, `2.0.0`).
 1. Read the current version from `APP_VERSION` in `src/main/kotlin/euclidsketchpad/Main.kt`.
 2. Compare the requested version to the current version using semver ordering:
    - **Requested < current**: warn the user that this is a downgrade and ask for confirmation.
-   - **Requested == current**: check if git tag `v<version>` already exists (`git tag -l "v<version>"`). If it does, **stop** — the version is already released. If the tag does not exist, skip version-bump steps and proceed to doc review and tagging.
+   - **Requested == current**: check if git tag `v<version>` already exists (`git tag -l "v<version>"`). If it does, **stop** — the version is already released. If the tag does not exist, skip the `APP_VERSION` bump. If `docs/CHANGELOG.md` has an `## [Unreleased]` section, rename its heading to `## [<version>] - <today's date YYYY-MM-DD>`; otherwise add the entry as in step 2. Then continue from step 3.
    - **Requested > current**: proceed with the full flow below.
 
 ### Release flow (version > current)
@@ -99,12 +99,13 @@ Check which branch you are on (`git branch --show-current`).
 - Push the commit and tag: `git push --follow-tags`
 - Explain that pushing the `v*` tag triggers the GitHub Actions release workflow (`.github/workflows/release.yml`), which builds macOS (.dmg) and Windows (.msi) installers and creates a GitHub Release with them attached.
 
-**If on a feature/side branch:**
-- Do **NOT** create the git tag yet.
+**If on a feature/side branch:** run the whole release without stopping. Invoking Deploy App is the user's authorization to push, open the PR, merge it, and push the tag.
+- Do **NOT** create the git tag on the branch. The release tag must point to a commit on `main` and be pushed from `main`.
+- If the branch is not named `release/<version>` and has not been pushed, rename it: `git branch -m release/<version>`. (If it was already pushed under another name, keep that name.)
 - Push the branch: `git push -u origin <branch-name>`
-- Create a pull request: `gh pr create --title "Release v<version>" --body "<brief description>"`
-- Tell the user they can run **`/euclid-sketchpad merge pr`** to merge the PR, push the tag, and clean up the branch.
-- **IMPORTANT — tag must be pushed from `main`.** The release tag must point to a commit on `main` and be pushed from `main`.
+- Create a pull request: `gh pr create --base main --title "Release v<version>" --body "<brief description>"`
+- Wait for CI: `gh pr checks <number> --watch --fail-fast`. If no checks are reported, wait ~15 s and retry once, since checks can take a moment to register. If any check fails, **stop**: report the failing check and its link, and leave the PR open.
+- When all checks pass, continue directly with [Merge Release PR](#merge-release-pr) steps 2–5 for this PR. Skip the confirmations in steps 1 and 5: the PR number and branch are already known.
 
 ---
 
@@ -176,16 +177,20 @@ Explain that pushing the `v*` tag triggers the GitHub Actions release workflow (
 
 #### 5. Clean up the release branch
 
-**Ask the user for confirmation** before deleting. Show the branch name.
-
-If confirmed:
+When run on its own, **ask the user for confirmation** before deleting, and show the branch name. When reached from Deploy App, delete without asking.
 
 ```
 git branch -d release/<version>
 git push origin --delete release/<version>
 ```
 
+The repository deletes merged PR branches on GitHub automatically, so the remote delete usually reports `remote ref does not exist`. That is expected and not a failure.
+
 If declined, skip this step.
+
+#### 6. Confirm the release workflow started
+
+Run `gh run list --workflow release.yml --limit 1` and report the run (it should show the `v<version>` tag) to the user.
 
 ---
 
