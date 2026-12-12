@@ -6,7 +6,7 @@ export type Raw = Record<string, unknown>;
 
 /** A diagram file as the app writes it. */
 export function file(objects: Raw[], metadata: Record<string, Raw> = {}, extra: Raw = {}): Raw {
-  return { appName: "EuclidSketchpad", version: "2.5.0", objects, metadata, ...extra };
+  return { appName: "EuclidSketchpad", version: "3.0.0", objects, metadata, ...extra };
 }
 
 export const fp = (id: number, x: number, y: number): Raw => ({ id, type: "FreePoint", x, y });

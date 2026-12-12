@@ -78,7 +78,7 @@ The circles, point C and the triangle follow. C cannot be dragged, because it is
 
 [Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, `bounds="-230,-205,230,105"`, with a Reset button. Alt text: Triangle ABC inside two overlapping circles; points A and B can be dragged.]
 
-> **Tip — getting around.** Hold Space and drag to move the view. Scroll to zoom. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
+> **Tip — getting around.** Hold Space and drag to move the view. Hold Space and scroll to zoom. **View → Reset View** brings back the starting view. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
 
 > **Tip — points that slide.** Click a line or a circle with the **Point** tool to make a point that stays on it and can be dragged along it. The other tools do not attach to lines and circles this way; they snap only to existing points and crossings.
 
@@ -144,7 +144,7 @@ You can also measure a circle, which gives its circumference.
 1. Choose **File → Save** (⌘S) and pick a name. The diagram is saved as a `.json` file.
 2. Open it again at any time with **File → Open** (⌘O).
 
-The file stores the construction, labels, styles and measurements. It does not store the zoom or position of the view.
+The file stores the construction, labels, styles and measurements. It also stores the zoom and position of the view.
 
 To use the diagram in a document or on a web page, export it as a picture.
 

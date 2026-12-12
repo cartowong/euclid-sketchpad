@@ -9,6 +9,7 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ConstructionSerializerTest {
@@ -95,7 +96,7 @@ class ConstructionSerializerTest {
         file.writeText("""
             {
                 "appName": "EuclidSketchpad",
-                "version": "3.0",
+                "version": "2.6.0",
                 "objects": [{"id": 0, "type": "FreePoint", "x": 0.0, "y": 0.0}],
                 "metadata": {"0": {"isInput": true}}
             }
@@ -159,5 +160,14 @@ class ConstructionSerializerTest {
         val loaded = ConstructionSerializer.loadFromFile(file)
         assertEquals("Point", loaded.inputTypes[0])
         assertEquals("Segment", loaded.inputTypes[1])
+    }
+
+    @Test
+    fun `saved construction never contains a viewport`() {
+        val mgr = GeometricObjectManager()
+        mgr.addObject { id -> FreePoint(id, 0.0, 0.0) }
+        val file = File(tempDir, "noView.json")
+        ConstructionSerializer.saveConstruction(mgr, file)
+        assertFalse(file.readText().contains("viewport"))
     }
 }

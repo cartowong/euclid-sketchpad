@@ -1,6 +1,6 @@
 {
   "appName": "EuclidSketchpad",
-  "version": "2.5.0",
+  "version": "3.0.0",
   "objects": [
     {
       "id": 0,
@@ -144,5 +144,10 @@
       "label": "Q",
       "labelVisible": true
     }
+  },
+  "viewport": {
+    "scale": 1.0,
+    "translateX": 0.0,
+    "translateY": 0.0
   }
 }

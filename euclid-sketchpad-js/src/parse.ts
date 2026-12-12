@@ -1,7 +1,7 @@
 import type { ColorName, Diagram, Meta, ObjectDef, SizeName, StrokeStyleName, ThicknessName } from "./types";
 
 /** The major version of the files this library reads. The minor version is not checked. */
-export const SUPPORTED_MAJOR = 2;
+export const SUPPORTED_MAJOR = 3;
 const APP_NAME = "EuclidSketchpad";
 
 export class DiagramError extends Error {}

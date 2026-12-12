@@ -22,7 +22,7 @@
 
 - **Why a custom element and not React:** a React component would make every static page load React. A custom element works in plain HTML and inside any framework.
 - **Why reimplement the geometry:** the file stores only free data (point coordinates and parameters) plus parent IDs. Nothing computed is saved.
-- **Why compute a frame:** the file stores no viewport. The format declares viewport fields but the app never writes or reads them.
+- **Why compute a frame:** the library ignores the file's `viewport` (scale and translation in pixels, written by app 3.x). Applying it on web pages is a possible later feature.
 - **Version policy.** Like the app, the library checks the app name and the major version, not the minor version. It fails on unknown object types or style values rather than drawing a wrong picture.
 - **Semi-free drag clamping differs from the app on purpose.** The app lets points on lines leave the view because it can pan. The embed cannot, so moves that would leave the frame are ignored.
 - **MIT, not GPL.** The app is GPL v3; the library shares no code with it and is MIT so that sites can embed it freely.
@@ -36,5 +36,5 @@
 - `render()` throws a `DiagramError` on an invalid diagram (the spec defines the inline error message only for the element).
 - An angle whose two arms coincide has a 360 degree sweep; the library draws the full disc, as the app's canvas and PNG export do. The app's SVG export draws only a radius line (a degenerate arc).
 - Changing any attribute on `<euclid-diagram>` re-renders from the saved positions, so dragged points snap back. The spec does not say what should happen.
-- Parsing is lenient in two places: a version such as `"2x"` reads as 2.0, and a non-integer `sign` is accepted and leaves the intersection undefined.
+- Parsing is lenient in two places: a version such as `"3x"` reads as 3.0, and a non-integer `sign` is accepted and leaves the intersection undefined.
 - Verified in Chrome with a mouse only. Firefox, Safari, touch and pen are untested, and the per-pointer drag tracking is covered only by unit tests.

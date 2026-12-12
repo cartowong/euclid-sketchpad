@@ -1,6 +1,6 @@
 # Euclid Sketchpad 3.0.0: Saved View Design
 
-**Status:** Agreed 2026-12-12, not yet implemented.
+**Status:** Agreed and implemented 2026-12-12.
 
 ## Concepts
 

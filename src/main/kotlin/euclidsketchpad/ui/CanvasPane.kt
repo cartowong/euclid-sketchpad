@@ -4,6 +4,7 @@ import euclidsketchpad.geometry.*
 import euclidsketchpad.model.ConstructionApplicator
 import euclidsketchpad.model.GeometricObjectManager
 import euclidsketchpad.model.UndoManager
+import euclidsketchpad.model.Viewport
 import javafx.scene.Group
 import javafx.scene.control.Label
 import javafx.scene.input.KeyCode
@@ -29,6 +30,16 @@ class CanvasPane(
     val previewGroup = Group()
     val transform = Affine()
 
+    /** The view. Setting it is programmatic and does not fire [onViewChanged]. */
+    var viewport: Viewport = Viewport.DEFAULT
+        set(value) {
+            field = value
+            updateTransform()
+        }
+
+    /** Fired when the user pans or zooms, not when [viewport] is set directly. */
+    var onViewChanged: (() -> Unit)? = null
+
     val hitTester = HitTester(manager, transform)
 
     private var isPanning = false
@@ -44,6 +55,7 @@ class CanvasPane(
     var onEscapeFallthrough: (() -> Unit)? = null
     val exportOverlayGroup = Group().apply { isMouseTransparent = true }
     var exportPanMode = false
+    private var viewHintShowing = false
 
     // Apply mode state
     private var applyMode: ApplyModeState? = null
@@ -97,8 +109,8 @@ class CanvasPane(
         children.add(recordingBanner)
 
         // Center origin and flip y-axis once layout is known
-        widthProperty().addListener { _, _, _ -> updateOriginTransform() }
-        heightProperty().addListener { _, _, _ -> updateOriginTransform() }
+        widthProperty().addListener { _, _, _ -> updateTransform() }
+        heightProperty().addListener { _, _, _ -> updateTransform() }
 
         setupInputHandlers()
     }
@@ -120,14 +132,24 @@ class CanvasPane(
 
     /** Returns [minX, minY, maxX, maxY] in math coordinates for the current viewport. */
     fun getViewportMathBounds(): DoubleArray {
-        val inv = transform.createInverse()
-        val topLeft = inv.transform(0.0, 0.0)
-        val bottomRight = inv.transform(width, height)
-        val minX = kotlin.math.min(topLeft.x, bottomRight.x)
-        val maxX = kotlin.math.max(topLeft.x, bottomRight.x)
-        val minY = kotlin.math.min(topLeft.y, bottomRight.y)
-        val maxY = kotlin.math.max(topLeft.y, bottomRight.y)
-        return doubleArrayOf(minX, minY, maxX, maxY)
+        return viewport.mathBounds(width, height)
+    }
+
+    /** User pan by a screen-pixel delta. */
+    fun panBy(dxScreen: Double, dyScreen: Double) = changeView(viewport.panBy(dxScreen, dyScreen))
+
+    private fun changeView(v: Viewport) {
+        viewport = v
+        renderAll()
+        onViewChanged?.invoke()
+    }
+
+    /** Shows the Transform View hint, replacing any construction hint (which cancels apply mode). */
+    fun showViewHint() {
+        cancelApplyMode()
+        hintLabel.text = "Space + Drag to translate, Space + Scroll to dilate. Press ESC to dismiss."
+        hintLabel.isVisible = true
+        viewHintShowing = true
     }
 
     fun startApplyMode(
@@ -136,6 +158,7 @@ class CanvasPane(
         onCancel: () -> Unit,
         previewProvider: ((collectedIds: List<Int>, hoveredId: Int) -> List<euclidsketchpad.geometry.GeometricObject>)? = null
     ) {
+        viewHintShowing = false
         applyMode = ApplyModeState(expectedTypes, 0, mutableListOf(), onComplete, onCancel, previewProvider)
         updateHintLabel()
         requestFocus()
@@ -166,10 +189,12 @@ class CanvasPane(
         hintLabel.isVisible = true
     }
 
-    private fun updateOriginTransform() {
+    private fun updateTransform() {
         transform.setToIdentity()
         transform.appendTranslation(width / 2, height / 2)
         transform.appendScale(1.0, -1.0) // y-up
+        transform.appendTranslation(viewport.translateX, viewport.translateY)
+        transform.appendScale(viewport.scale, viewport.scale)
     }
 
     private fun setupInputHandlers() {
@@ -196,6 +221,9 @@ class CanvasPane(
             e.code == KeyCode.ESCAPE -> {
                 if (applyMode != null) {
                     cancelApplyMode()
+                } else if (viewHintShowing) {
+                    viewHintShowing = false
+                    hintLabel.isVisible = false
                 } else if (currentTool?.onEscapePressed(previewGroup) != true) {
                     onEscapeFallthrough?.invoke()
                 }
@@ -267,7 +295,7 @@ class CanvasPane(
         if (isPanning) {
             val dx = e.screenX - panStartX
             val dy = e.screenY - panStartY
-            transform.appendTranslation(dx / transform.mxx, dy / transform.myy)
+            panBy(dx, dy)
             panStartX = e.screenX
             panStartY = e.screenY
             return
@@ -300,14 +328,9 @@ class CanvasPane(
     }
 
     private fun onScroll(e: ScrollEvent) {
+        if (!spaceHeld) return
         val zoomFactor = if (e.deltaY > 0) 1.1 else 1.0 / 1.1
-        val mouseX = e.x
-        val mouseY = e.y
-
-        val inverted = transform.createInverse()
-        val worldPt = inverted.transform(mouseX, mouseY)
-
-        transform.appendScale(zoomFactor, zoomFactor, worldPt.x, worldPt.y)
+        changeView(viewport.zoomAt(zoomFactor, e.x, e.y, width, height))
     }
 
     private fun updateHover(screenX: Double, screenY: Double) {
