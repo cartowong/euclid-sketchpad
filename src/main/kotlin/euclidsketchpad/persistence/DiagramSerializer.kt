@@ -5,6 +5,7 @@ import euclidsketchpad.APP_VERSION
 import euclidsketchpad.geometry.*
 import euclidsketchpad.model.GeometricObjectManager
 import euclidsketchpad.model.ObjectMetadata
+import euclidsketchpad.model.Viewport
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -15,10 +16,12 @@ data class SerializedDiagram(
     val version: String,
     val objects: List<SerializedObject>,
     val metadata: Map<Int, SerializedMetadata>,
-    val viewportPanX: Double = 0.0,
-    val viewportPanY: Double = 0.0,
-    val viewportZoom: Double = 1.0
+    // Last, and null by default (encodeDefaults is off), so construction files omit it.
+    val viewport: SerializedViewport? = null
 )
+
+@Serializable
+data class SerializedViewport(val scale: Double, val translateX: Double, val translateY: Double)
 
 @Serializable
 data class SerializedMetadata(
@@ -65,7 +68,7 @@ object DiagramSerializer {
     fun encodeDiagram(diagram: SerializedDiagram): String =
         json.encodeToString(diagram)
 
-    fun serialize(manager: GeometricObjectManager): String {
+    fun serialize(manager: GeometricObjectManager, viewport: Viewport): String {
         val objects = manager.allObjects().map { serializeObject(it) }
         val metadata = manager.allMetadata().mapValues { (_, meta) ->
             SerializedMetadata(
@@ -88,11 +91,15 @@ object DiagramSerializer {
             // Convert to Map<Int, SerializedMetadata>
             it.map { (k, v) -> k.toInt() to v }.toMap()
         }
-        val diagram = SerializedDiagram(APP_NAME, APP_VERSION, objects, metadata)
+        val diagram = SerializedDiagram(
+            APP_NAME, APP_VERSION, objects, metadata,
+            SerializedViewport(viewport.scale, viewport.translateX, viewport.translateY)
+        )
         return json.encodeToString(diagram)
     }
 
-    fun deserialize(jsonStr: String, manager: GeometricObjectManager) {
+    /** Loads the objects into [manager] and returns the saved view (default if the file has none). */
+    fun deserialize(jsonStr: String, manager: GeometricObjectManager): Viewport {
         val diagram = json.decodeFromString<SerializedDiagram>(jsonStr)
         validateAppName(diagram.appName)
         validateVersion(diagram.version)
@@ -127,6 +134,7 @@ object DiagramSerializer {
                 }
             }
         }
+        return diagram.viewport?.let { Viewport.clamped(it.scale, it.translateX, it.translateY) } ?: Viewport.DEFAULT
     }
 
     private fun serializeObject(obj: GeometricObject): SerializedObject = when (obj) {

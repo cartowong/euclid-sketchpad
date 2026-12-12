@@ -87,7 +87,7 @@ Source of truth: `src/main/kotlin/euclidsketchpad/persistence/DiagramSerializer.
 ```json
 {
   "appName": "EuclidSketchpad",
-  "version": "2.5.0",
+  "version": "3.0.0",
   "objects": [ { "id": 0, "type": "FreePoint", "x": -557.56, "y": 311.0 }, … ],
   "metadata": { "0": { "label": "B", "labelVisible": true, … }, … }
 }
@@ -95,7 +95,7 @@ Source of truth: `src/main/kotlin/euclidsketchpad/persistence/DiagramSerializer.
 
 - **Coordinates are math coordinates**: y points up. The renderer flips y.
 - **Only free data is stored.** Everything else is recomputed from parent IDs.
-- **No viewport, canvas size, bounding box or grid setting is stored.** The format declares `viewportPanX/Y/Zoom` but the app never writes or reads them. The library ignores them.
+- **The file stores a `viewport` (`scale`, `translateX`, `translateY`), but the library ignores it.** The library computes its own frame, as described below. No canvas size, bounding box or grid setting is stored.
 - **Fields equal to their defaults are omitted**, so the reader must apply the defaults below.
 - Unknown JSON keys are ignored.
 
@@ -128,7 +128,7 @@ Objects are processed in ascending `id` order. A parent's id is always lower tha
 
 ## 5. Validation
 
-The library carries one constant: the major version it reads (`2` for library 1.0.0). Like the app, it does not check the minor version.
+The library carries one constant: the major version it reads (`3` for library 1.0.0). Like the app, it does not check the minor version.
 
 | Condition | Result |
 |---|---|

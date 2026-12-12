@@ -28,12 +28,16 @@ class HeadlessExportApp : Application() {
 
             val json = diagramFile.readText()
             val manager = GeometricObjectManager()
-            DiagramSerializer.deserialize(json, manager)
+            val viewport = DiagramSerializer.deserialize(json, manager)
 
             val baseName = diagramFile.nameWithoutExtension
             val autoBounds = ExportRenderer.computeAutoFitBounds(manager)
 
-            // Canvas: default viewport [-500, -350, 500, 350] at 1000x700
+            // The saved view applied to the default 1000x700 canvas
+            val canvasBounds = viewport.mathBounds(1000.0, 700.0)
+            val customBounds = viewport.customExportBounds(1000.0, 700.0, 1920, 1080)
+
+            // Canvas at 1000x700
             for (format in ExportFormat.entries) {
                 val settings = ExportSettings(
                     method = ExportMethod.CANVAS,
@@ -42,10 +46,10 @@ class HeadlessExportApp : Application() {
                     outputHeight = 700,
                     transparentBackground = false,
                     includeGrid = false,
-                    boundsMinX = -500.0,
-                    boundsMinY = -350.0,
-                    boundsMaxX = 500.0,
-                    boundsMaxY = 350.0
+                    boundsMinX = canvasBounds[0],
+                    boundsMinY = canvasBounds[1],
+                    boundsMaxX = canvasBounds[2],
+                    boundsMaxY = canvasBounds[3]
                 )
                 val ext = format.name.lowercase()
                 val file = File(outDir, "${baseName}_canvas.$ext")
@@ -54,7 +58,7 @@ class HeadlessExportApp : Application() {
                 warnings.forEach { System.err.println("Warning: $it") }
             }
 
-            // Custom: auto-fit bounds at 1920x1080
+            // Custom: the saved view's overlay at 1920x1080
             for (format in ExportFormat.entries) {
                 val settings = ExportSettings(
                     method = ExportMethod.CUSTOM,
@@ -63,10 +67,10 @@ class HeadlessExportApp : Application() {
                     outputHeight = 1080,
                     transparentBackground = false,
                     includeGrid = false,
-                    boundsMinX = autoBounds[0],
-                    boundsMinY = autoBounds[1],
-                    boundsMaxX = autoBounds[2],
-                    boundsMaxY = autoBounds[3]
+                    boundsMinX = customBounds[0],
+                    boundsMinY = customBounds[1],
+                    boundsMaxX = customBounds[2],
+                    boundsMaxY = customBounds[3]
                 )
                 val ext = format.name.lowercase()
                 val file = File(outDir, "${baseName}_custom.$ext")

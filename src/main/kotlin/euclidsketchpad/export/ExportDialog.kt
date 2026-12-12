@@ -324,33 +324,7 @@ class ExportDialog(
                 canvasPane.getViewportMathBounds()
             }
             ExportMethod.CUSTOM -> {
-                // Compute math bounds from the overlay center rectangle
-                val canvasW = canvasPane.width
-                val canvasH = canvasPane.height
-                val aspect = outW.toDouble() / outH.toDouble()
-                val maxW = canvasW * 0.8
-                val maxH = canvasH * 0.8
-                val overlayW: Double
-                val overlayH: Double
-                if (maxW / aspect <= maxH) {
-                    overlayW = maxW
-                    overlayH = maxW / aspect
-                } else {
-                    overlayH = maxH
-                    overlayW = maxH * aspect
-                }
-                val left = (canvasW - overlayW) / 2.0
-                val top = (canvasH - overlayH) / 2.0
-
-                // Convert overlay screen corners to math coordinates
-                val inv = canvasPane.transform.createInverse()
-                val topLeft = inv.transform(left, top)
-                val bottomRight = inv.transform(left + overlayW, top + overlayH)
-                val minX = kotlin.math.min(topLeft.x, bottomRight.x)
-                val maxX = kotlin.math.max(topLeft.x, bottomRight.x)
-                val minY = kotlin.math.min(topLeft.y, bottomRight.y)
-                val maxY = kotlin.math.max(topLeft.y, bottomRight.y)
-                doubleArrayOf(minX, minY, maxX, maxY)
+                canvasPane.viewport.customExportBounds(canvasPane.width, canvasPane.height, outW, outH)
             }
             ExportMethod.AUTO_FIT -> {
                 ExportRenderer.computeAutoFitBounds(manager)

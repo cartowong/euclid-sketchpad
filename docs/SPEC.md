@@ -60,10 +60,14 @@ src/main/resources/
 ### 2.3 Coordinate System
 
 - **Math coordinates**: origin at center of canvas, y-axis pointing up.
-- **Viewport transform**: a JavaFX `Affine` on the world group. Initial state: translate to canvas center, scale y by -1 (flip).
-- **Initial scale**: 1:1 (1 pixel = 1 math unit).
-- **Zoom**: scroll wheel. Zooms around the mouse position. Factor: 1.1x per scroll tick.
-- **Pan**: Space + drag. Translates in world coordinates (adjusted for scale).
+- **Viewport transform**: a JavaFX `Affine` on the world group. A math point `p` appears at `canvasCentre + flipY(s·p + t)`. The scale `s` is in pixels per unit. The translation `t` is in pixels, with y pointing up. Rotation is not possible, so any pans and zooms reduce to one scale and one translation.
+- **Default view**: `s = 1`, `t = (0, 0)`. The origin is at the canvas center and 1 pixel = 1 math unit.
+- **Zoom**: Space + scroll wheel. Zooms around the mouse position. Factor: 1.1x per scroll tick. Scrolling without Space does nothing.
+- **Pan**: Space + drag. Translates by the mouse movement in pixels.
+- **Scale limits**: 0.01 to 100, when zooming and when loading a file.
+- **Resizing** the window or a pane keeps `s` and `t`. Only the canvas center moves.
+- The view never changes the math coordinates of any object.
+- The view is not part of undo/redo. Any pan, zoom or Reset View sets a separate view-changed flag, which counts as an unsaved change. Save, Open and New clear it. While it is set, the app asks about unsaved changes on close, Open and New.
 - Snap/hit-testing thresholds are specified in **screen pixels** and converted to math coordinates via the current zoom level on each check.
 
 ### 2.4 Dependency Graph
@@ -488,10 +492,17 @@ When a new object is created (by a tool or construction apply), its style is cop
 | Item | Shortcut | Description |
 |------|----------|-------------|
 | Show Grid / Hide Grid | ⌘G | Toggle grid visibility (label toggles) |
+| Transform View | — | Shows the view hint below the canvas. There is no mode: the pan and zoom gestures always work |
+| Reset View | — | Sets the default view (`s = 1`, `t = (0, 0)`) |
 | *(separator)* | | |
 | Show / Hide Object List | — | Toggle left pane visibility (label toggles) |
 | Show / Hide Custom Constructions | — | Toggle constructions table in right pane (label toggles) |
 | Show / Hide Measurements | — | Toggle measurements table in right pane (label toggles) |
+
+**View hint.** Transform View shows the text `"Space + Drag to translate, Space + Scroll to dilate. Press ESC to dismiss."` in the same hint label as the construction hint. Only one hint shows at a time: applying a construction replaces the Transform View hint, and Transform View replaces the construction hint. Picking a tool leaves the hint showing. **Escape**:
+1. while applying a construction, cancels the construction;
+2. otherwise, if the Transform View hint is showing, hides it;
+3. otherwise, does what it did before (the tool's own Escape handling, then cancelling a recording).
 
 ### 8.6 About Menu
 
@@ -607,13 +618,16 @@ JSON via kotlinx.serialization. Top-level structure:
 ```json
 {
   "appName": "EuclidSketchpad",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "objects": [ { "id": 0, "type": "FreePoint", "x": 100.0, "y": 50.0 }, ... ],
-  "metadata": { "0": { "visible": true, "label": "A", ... }, ... }
+  "metadata": { "0": { "visible": true, "label": "A", ... }, ... },
+  "viewport": { "scale": 1.0, "translateX": 0.0, "translateY": 0.0 }
 }
 ```
 
-`SerializedDiagram` also declares `viewportPanX`, `viewportPanY` and `viewportZoom` (defaults 0, 0, 1), but the app never writes or reads them, so saved files contain no viewport, canvas size or grid setting. Fields equal to their defaults are omitted from the file.
+`viewport` is the last field. It is always written in diagram files and never in construction files. It stores the view described in section 2.3: `scale` is pixels per unit, and `translateX` and `translateY` are pixels, with y pointing up. If `viewport` is missing, the file opens with the default view. A scale outside 0.01 to 100 is clamped on load. No canvas size or grid setting is stored. Other fields equal to their defaults are omitted from the file.
+
+The earlier `viewportPanX`, `viewportPanY` and `viewportZoom` fields were never written or read, and were removed in 3.0.0.
 
 **SerializedObject fields**: `id`, `type` (string), `parentIds`, `x`, `y`, `t`, `theta`, `sign`, `pointIds`. Only relevant fields are populated per type.
 
@@ -622,18 +636,20 @@ JSON via kotlinx.serialization. Top-level structure:
 ### 11.2 Diagram Save/Load
 
 - **Save** (⌘S): serializes the full manager state via `DiagramSerializer.serialize()`. Marks undo as saved.
-- **Open** (⌘O): clears current state, deserializes via `DiagramSerializer.deserialize()`, rebuilds intersection cache, creates checkpoint, marks saved.
+- **Open** (⌘O): clears current state, deserializes via `DiagramSerializer.deserialize()`, rebuilds intersection cache, applies the file's view, creates checkpoint, marks saved.
+- **New** resets to the default view.
 
 ### 11.3 Construction Files
 
 Same JSON format as diagrams, with these differences:
+- No `viewport` field.
 - `isInput` and `isLocked` flags are set on the relevant objects.
 - All label fields are nulled/defaulted.
 - Serialized via `ConstructionSerializer.saveConstruction()`.
 
 ### 11.4 Versioning
 
-Every JSON file (diagram or construction) includes top-level `"appName"` and `"version"` fields. The `appName` is always `"EuclidSketchpad"`. The version string follows `<major>.<minor>.<patch>` format and is set to the app's current version string (e.g. `"1.0.0"`).
+Every JSON file (diagram or construction) includes top-level `"appName"` and `"version"` fields. The `appName` is always `"EuclidSketchpad"`. The version string follows `<major>.<minor>.<patch>` format and is set to the app's current version string (e.g. `"3.0.0"`). Diagram and construction files both carry it.
 
 **Constants**: `APP_NAME` and `APP_VERSION` are defined once as top-level `const val`s in `Main.kt`. Referenced by both serializers and the About dialog.
 
@@ -643,6 +659,7 @@ Every JSON file (diagram or construction) includes top-level `"appName"` and `"v
 3. Both fields are required in `SerializedDiagram` (no defaults); files missing either field are rejected during deserialization.
 
 **Compatibility contract**:
+- The major version must match exactly. Version 3.0.0 rejects 2.x diagram and construction files. Diagram files from 2.x must be re-created, because 3.x cannot open them.
 - Within a major version, all changes to the serialization format must be **additive only**: new fields with defaults, new object types. Renaming, removing, or changing the semantics of existing fields requires a major version bump.
 
 ---
@@ -668,7 +685,7 @@ Exports at the canvas's current screen size. Width/height fields are non-editabl
 - Width and height fields are editable.
 - A **bounding box overlay** appears centered on the canvas (~80% of canvas area), with dark semi-transparent letterboxing around it. Orange border on the clear area.
 - A scale factor label shows `"Preview at N%"`.
-- **Pan mode is enabled**: Space+drag pans the canvas under the fixed bounding box.
+- **Pan mode is enabled**: dragging pans the canvas under the fixed bounding box. Space is not needed. This changes the real view.
 - Toolbar is disabled during Custom mode.
 - Export renders the content within the bounding box at the specified resolution.
 
@@ -712,7 +729,7 @@ The app supports a `--export` CLI flag for batch export without a GUI window:
 - **diagram.json** (required): path to a diagram file.
 - **outputDir** (optional, default `exports/`): directory for output files.
 
-Produces 9 files: `<name>_canvas.png/svg/pdf` (1000×700, default viewport), `<name>_custom.png/svg/pdf` (1920×1080, auto-fit bounds), `<name>_autofit.png/svg/pdf` (1920×auto, auto-fit bounds with aspect-ratio height). All exports use white background, no grid.
+Produces 9 files: `<name>_canvas.png/svg/pdf` (1000×700, using the saved view), `<name>_custom.png/svg/pdf` (1920×1080, using the saved view), `<name>_autofit.png/svg/pdf` (1920×auto, auto-fit bounds with aspect-ratio height). All exports use white background, no grid.
 
 `HeadlessExportApp` is a JavaFX `Application` subclass (required for PNG snapshot). It loads the diagram, runs `ExportRenderer.export()` for each combination, prints any export warnings to stderr, and calls `Platform.exit()`.
 

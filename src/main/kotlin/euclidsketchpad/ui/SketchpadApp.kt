@@ -8,6 +8,7 @@ import euclidsketchpad.model.ConstructionRecorder
 import euclidsketchpad.model.GeometricObjectManager
 import euclidsketchpad.model.StyleSettings
 import euclidsketchpad.model.UndoManager
+import euclidsketchpad.model.Viewport
 import euclidsketchpad.APP_VERSION
 import euclidsketchpad.persistence.ConstructionSerializer
 import euclidsketchpad.persistence.DiagramSerializer
@@ -48,6 +49,11 @@ class SketchpadApp : Application() {
         // Initial checkpoint (empty state)
         undoManager.checkpoint()
         undoManager.markSaved()
+
+        // Set by any pan, zoom or Reset View; cleared by Save, Open and New. Not part of undo.
+        var viewChanged = false
+        canvasPane.onViewChanged = { viewChanged = true }
+        fun hasUnsaved() = undoManager.hasUnsavedChanges() || viewChanged
 
         // Forward declarations
         lateinit var selectionTool: SelectionTool
@@ -117,10 +123,7 @@ class SketchpadApp : Application() {
                 val sel = selectionTool.selectedIds
                 sel.isNotEmpty() && manager.allObjects().all { sel.contains(it.id) }
             },
-            panViewport = { dx, dy ->
-                val t = canvasPane.transform
-                t.appendTranslation(dx / t.mxx, dy / t.myy)
-            }
+            panViewport = { dx, dy -> canvasPane.panBy(dx, dy) }
         )
         val pointTool = PointTool(manager, hitTester, undoManager, canvasPane.previewGroup, canvasPane.transform, requestRender, viewportProvider)
         val lineTool = LineTool(manager, hitTester, undoManager, canvasPane.previewGroup, canvasPane.transform, requestRender, viewportProvider)
@@ -185,15 +188,16 @@ class SketchpadApp : Application() {
             chooser.extensionFilters.add(FileChooser.ExtensionFilter("JSON files", "*.json"))
             chooser.title = "Save Diagram"
             val file = chooser.showSaveDialog(stage) ?: return@setOnAction
-            val json = DiagramSerializer.serialize(manager)
+            val json = DiagramSerializer.serialize(manager, canvasPane.viewport)
             file.writeText(json)
             undoManager.markSaved()
+            viewChanged = false
         }
 
         val openItem = MenuItem("Open")
         openItem.accelerator = KeyCombination.valueOf("Shortcut+O")
         openItem.setOnAction {
-            if (confirmUnsaved(undoManager)) {
+            if (confirmUnsaved(hasUnsaved())) {
                 val chooser = FileChooser()
                 chooser.extensionFilters.add(FileChooser.ExtensionFilter("JSON files", "*.json"))
                 chooser.title = "Open Diagram"
@@ -205,7 +209,8 @@ class SketchpadApp : Application() {
                     DiagramSerializer.validateAppName(diagram.appName)
                     DiagramSerializer.validateVersion(diagram.version)
                     resetDiagram(manager, undoManager, hitTester)
-                    DiagramSerializer.deserialize(json, manager)
+                    canvasPane.viewport = DiagramSerializer.deserialize(json, manager)
+                    viewChanged = false
                     undoManager.checkpoint()
                     undoManager.markSaved()
                     hitTester.rebuildIntersectionCache()
@@ -219,8 +224,10 @@ class SketchpadApp : Application() {
         val resetItem = MenuItem("New")
         resetItem.accelerator = KeyCombination.valueOf("Shortcut+N")
         resetItem.setOnAction {
-            if (confirmUnsaved(undoManager)) {
+            if (confirmUnsaved(hasUnsaved())) {
                 resetDiagram(manager, undoManager, hitTester)
+                canvasPane.viewport = Viewport.DEFAULT
+                viewChanged = false
                 requestRender()
             }
         }
@@ -644,6 +651,14 @@ class SketchpadApp : Application() {
             toggleGridItem.text = if (canvasPane.gridVisible) "Hide Grid" else "Show Grid"
             requestRender()
         }
+        val transformViewItem = MenuItem("Transform View")
+        transformViewItem.setOnAction { canvasPane.showViewHint() }
+        val resetViewItem = MenuItem("Reset View")
+        resetViewItem.setOnAction {
+            canvasPane.viewport = Viewport.DEFAULT
+            viewChanged = true
+            requestRender()
+        }
         // Table visibility toggles
         var objectsVisible = true
         var constructionsVisible = true
@@ -685,7 +700,7 @@ class SketchpadApp : Application() {
             updateMainSplitLayout()
         }
 
-        viewMenu.items.addAll(toggleGridItem, SeparatorMenuItem(), toggleObjectsItem, toggleConstructionsItem, toggleMeasurementsItem)
+        viewMenu.items.addAll(toggleGridItem, transformViewItem, resetViewItem, SeparatorMenuItem(), toggleObjectsItem, toggleConstructionsItem, toggleMeasurementsItem)
 
         sidebar.onCloseObjectList = { toggleObjectsItem.fire() }
         sidebar.onCloseConstructions = { toggleConstructionsItem.fire() }
@@ -1069,7 +1084,7 @@ class SketchpadApp : Application() {
 
         // Window close handler
         stage.setOnCloseRequest { event ->
-            if (undoManager.hasUnsavedChanges()) {
+            if (hasUnsaved()) {
                 val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Close anyway?")
                 val result = alert.showAndWait()
                 if (result.isEmpty || result.get() != ButtonType.OK) {
@@ -1090,8 +1105,8 @@ class SketchpadApp : Application() {
         canvasPane.renderAll()
     }
 
-    private fun confirmUnsaved(undoManager: UndoManager): Boolean {
-        if (!undoManager.hasUnsavedChanges()) return true
+    private fun confirmUnsaved(hasUnsaved: Boolean): Boolean {
+        if (!hasUnsaved) return true
         val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Continue?")
         val result = alert.showAndWait()
         return result.isPresent && result.get() == ButtonType.OK

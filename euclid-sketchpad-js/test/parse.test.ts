@@ -14,7 +14,8 @@ describe("validation", () => {
     ["old appName", { ...ok, appName: "EuclideanSketchpad" }, /not a Euclid Sketchpad file/],
     ["version missing", { ...ok, version: undefined }, /version/],
     ["version unparseable", { ...ok, version: "two" }, /version/],
-    ["different major (newer)", { ...ok, version: "3.0.0" }, /3\.0\.0/],
+    ["different major (newer)", { ...ok, version: "4.0.0" }, /4\.0\.0/],
+    ["old major 2.x", { ...ok, version: "2.5.0" }, /2\.5\.0/],
     ["different major (older)", { ...ok, version: "1.9.0" }, /1\.9\.0/],
     ["unknown object type", file([{ id: 0, type: "Hyperbola" }]), /unknown object type "Hyperbola"/],
     ["unknown colour", file([fp(0, 0, 0)], { 0: { color: "pink" } }), /unknown color "pink"/],
@@ -32,20 +33,25 @@ describe("validation", () => {
 
   it("accepts every minor version of the same major, without a warning", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    for (const version of ["2.0.0", "2.3.4", "2.99.0"]) {
+    for (const version of ["3.0.0", "3.3.4", "3.99.0"]) {
       expect(parseDiagram({ ...ok, version }).objects).toHaveLength(1);
     }
     expect(warn).not.toHaveBeenCalled();
   });
 
   it("rejects an unknown style value whatever the minor version", () => {
-    const bad = file([fp(0, 0, 0)], { 0: { color: "teal" } }, { version: "2.9.0" });
+    const bad = file([fp(0, 0, 0)], { 0: { color: "teal" } }, { version: "3.9.0" });
     expect(() => parseDiagram(bad)).toThrow(/teal/);
   });
 
-  it("accepts a JSON string and ignores unknown keys and the viewport fields", () => {
-    const text = JSON.stringify({ ...ok, viewportZoom: 3, whatever: 1 });
+  it("accepts a JSON string and ignores unknown keys", () => {
+    const text = JSON.stringify({ ...ok, whatever: 1 });
     expect(parseDiagram(text).objects).toHaveLength(1);
+  });
+
+  it("reads a file that has a viewport and ignores it", () => {
+    const withView = { ...ok, viewport: { scale: 2.5, translateX: 10, translateY: -4 } };
+    expect(parseDiagram(withView)).toEqual(parseDiagram(ok));
   });
 });
 

@@ -4,10 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.0.0] - 2026-12-12
+
+### Breaking
+
+- Diagram and construction files saved by version 2.x no longer open. The app now needs the major version to be 3
+
+### Added
+
+- The diagram file stores the view (scale and position). Opening a file restores it, and a new diagram starts with the default view
+- View → Transform View shows a hint about the pan and zoom gestures. Esc dismisses it
+- View → Reset View returns to the default view
+- Headless export: the Canvas and Custom outputs use the file's saved view
 
 ### Changed
 
+- Zooming needs Space: Space + scroll zooms, and scrolling alone does nothing
+- Resizing the window or a pane keeps the view instead of resetting it
+- Panning or zooming counts as an unsaved change, so the app asks before closing, opening or starting a new diagram
+- Version is 3.0.0
+- Removed the unused `viewportPanX`, `viewportPanY` and `viewportZoom` fields from the diagram file
 - `euclid-sketchpad-js` no longer checks the minor version of a diagram file: any file from the same major version is accepted without a console warning
 
 ## [2.6.0] - 2026-12-06

@@ -60,7 +60,7 @@ TypeScript type definitions are included.
 
 ### Sizing
 
-The diagram file does not store a view, so the library computes a frame that fits the visible objects with a small margin (the same rule as the app's auto-fit export).
+The library ignores the view saved in the file and computes a frame that fits the visible objects with a small margin (the same rule as the app's auto-fit export).
 
 - **Only `width`, or only `height`:** the other dimension follows from the frame's aspect ratio.
 - **Both:** the frame is widened to fill the whole box, with the diagram centred, so lines run to the edges.
@@ -75,7 +75,7 @@ Instead of `src`, you can put the JSON inside the element. Use this when the pag
 ```html
 <euclid-diagram width="400" interactive>
   <script type="application/json">
-    { "appName": "EuclidSketchpad", "version": "2.5.0", "objects": [ … ], "metadata": { … } }
+    { "appName": "EuclidSketchpad", "version": "3.0.0", "objects": [ … ], "metadata": { … } }
   </script>
 </euclid-diagram>
 ```
@@ -125,10 +125,10 @@ The library reads the `appName` and `version` fields that Euclid Sketchpad write
 | File | Result |
 |---|---|
 | `appName` is not `EuclidSketchpad` | Error. |
-| Different major version (for example a 3.x file with a library built for 2.x) | Error. |
+| Different major version (for example a 2.x file with a library built for 3.x) | Error. |
 | Same major version, any minor version | Rendered. If the file uses an object type or style the library does not know, it is an error: update the library. |
 
-Version 1.0.0 reads files saved by Euclid Sketchpad 2.x.
+Version 1.0.0 reads files saved by Euclid Sketchpad 3.x. It ignores the `viewport` field that those files carry.
 
 ## What is drawn
 
